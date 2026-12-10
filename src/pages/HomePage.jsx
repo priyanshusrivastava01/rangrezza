@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import PageMeta from '../components/PageMeta';
 import usePageAnimations from '../hooks/usePageAnimations';
 import HeroSection from '../components/HeroSection';
 import EditorialTicker from '../components/EditorialTicker';
@@ -19,7 +20,12 @@ export default function HomePage() {
 
   return (
     <div ref={pageRef}>
-      <HeroSection onOpenReservation={() => navigate('/contact')} />
+      <PageMeta
+        title="RANGREZZA 3.0 — Sunlit Fine Dining, Rooftop & Banquet Hall in Gorakhpur"
+        description="Rangrezza 3.0 in Gorakhpur — Redefining dining since 2018. Discover sunlit dining pods at Arbit 30, Ruhani Rooftop, Neurons RestroBar, Janta Fridge, and grand celebrations."
+        canonicalPath="/"
+      />
+      <HeroSection onOpenReservation={(space) => navigate('/contact#reservation', space ? { state: { preselectedSpace: space } } : undefined)} />
       <EditorialTicker />
       <AboutSection />
       <CinematicImageSlider
@@ -32,7 +38,7 @@ export default function HomePage() {
       />
       <SignatureDishesSection />
       <CulinaryPocketShowcase />
-      <ExperienceSection onOpenReservation={() => navigate('/contact')} />
+      <ExperienceSection onOpenReservation={(space) => navigate('/contact#reservation', space ? { state: { preselectedSpace: space } } : undefined)} />
       <FounderSection />
       <TestimonialsSection />
       <ReservationSection />

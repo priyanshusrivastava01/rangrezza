@@ -4,6 +4,7 @@ import { ArrowDown, X } from 'lucide-react';
 import AmbienceSection from '../components/AmbienceSection';
 import NeuronNetworkCanvas from '../components/motion/NeuronNetworkCanvas';
 import SequentialText from '../components/motion/SequentialText';
+import PageMeta from '../components/PageMeta';
 
 const ROW_ONE = [
   { src: '/images/rangrezza-pods-real.jpg', title: 'Curved Bamboo Pods', tag: 'Rangrezza 3.0' },
@@ -38,6 +39,11 @@ export default function GalleryPage() {
 
   return (
     <div className="bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+      <PageMeta
+        title="Gallery — Interiors & Culinary Moments | Rangrezza 3.0 Gorakhpur"
+        description="Browse photographs of Rangrezza 3.0's curved bamboo dining pods, Ruhani Rooftop, Grand Banquet Hall, and signature culinary creations."
+        canonicalPath="/gallery"
+      />
       {/* FULL-PAGE 100vh GALLERY HERO WITH FULL-WIDTH ANIMATED PHOTO WALL & ARCHITECTURAL MOTION */}
       <section className="relative h-screen min-h-[680px] w-full flex items-center justify-center overflow-hidden bg-[#1B120E] text-[#FFF8EE] pt-20">
         {/* Background Layer 1: Full-Bleed 3-Row Counter-Gliding Photography Wall */}

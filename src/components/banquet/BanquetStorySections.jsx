@@ -76,7 +76,7 @@ export function BanquetSpacesOverviewSection() {
                   <span>Hall Capacity</span>
                 </div>
                 <p className="font-display text-2xl sm:text-3xl font-bold text-[#1E1510] mt-1">
-                  Up To 500 Guests
+                  Flexible Seating
                 </p>
               </div>
 
@@ -749,10 +749,11 @@ export function BanquetBookingAndEnquirySection({ preselectedEvent = 'Marriage &
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.18em] font-bold text-[#5C493C] mb-1.5">
+                    <label htmlFor="banquet-story-name" className="block text-[11px] uppercase tracking-[0.18em] font-bold text-[#5C493C] mb-1.5">
                       Full Name *
                     </label>
                     <input
+                      id="banquet-story-name"
                       type="text"
                       required
                       value={form.fullName}
@@ -762,10 +763,11 @@ export function BanquetBookingAndEnquirySection({ preselectedEvent = 'Marriage &
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.18em] font-bold text-[#5C493C] mb-1.5">
+                    <label htmlFor="banquet-story-mobile" className="block text-[11px] uppercase tracking-[0.18em] font-bold text-[#5C493C] mb-1.5">
                       Mobile Number *
                     </label>
                     <input
+                      id="banquet-story-mobile"
                       type="tel"
                       required
                       value={form.mobile}
@@ -778,10 +780,11 @@ export function BanquetBookingAndEnquirySection({ preselectedEvent = 'Marriage &
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.18em] font-bold text-[#5C493C] mb-1.5">
+                    <label htmlFor="banquet-story-occasion" className="block text-[11px] uppercase tracking-[0.18em] font-bold text-[#5C493C] mb-1.5">
                       Occasion
                     </label>
                     <select
+                      id="banquet-story-occasion"
                       value={form.eventType}
                       onChange={(e) => setForm({ ...form, eventType: e.target.value })}
                       className="w-full px-3.5 py-3 rounded-xl bg-[#FAF6EE] border border-[#DFD1BE] text-sm focus:outline-none focus:border-[#8E1C35]"
@@ -794,24 +797,26 @@ export function BanquetBookingAndEnquirySection({ preselectedEvent = 'Marriage &
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.18em] font-bold text-[#5C493C] mb-1.5">
+                    <label htmlFor="banquet-story-guests" className="block text-[11px] uppercase tracking-[0.18em] font-bold text-[#5C493C] mb-1.5">
                       Expected Guests
                     </label>
                     <select
+                      id="banquet-story-guests"
                       value={form.guests}
                       onChange={(e) => setForm({ ...form, guests: e.target.value })}
                       className="w-full px-3.5 py-3 rounded-xl bg-[#FAF6EE] border border-[#DFD1BE] text-sm focus:outline-none focus:border-[#8E1C35]"
                     >
-                      <option>50–150 Guests</option>
-                      <option>150–300 Guests</option>
-                      <option>300–500 Guests</option>
+                      <option>Intimate Gathering (50–150 Guests)</option>
+                      <option>Mid-Size Celebration (150–300 Guests)</option>
+                      <option>Grand Reception (Confirm Capacity With Team)</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.18em] font-bold text-[#5C493C] mb-1.5">
+                    <label htmlFor="banquet-story-date" className="block text-[11px] uppercase tracking-[0.18em] font-bold text-[#5C493C] mb-1.5">
                       Preferred Date *
                     </label>
                     <input
+                      id="banquet-story-date"
                       type="date"
                       required
                       value={form.bookingDate}
@@ -822,10 +827,11 @@ export function BanquetBookingAndEnquirySection({ preselectedEvent = 'Marriage &
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase tracking-[0.18em] font-bold text-[#5C493C] mb-1.5">
+                  <label htmlFor="banquet-story-details" className="block text-[11px] uppercase tracking-[0.18em] font-bold text-[#5C493C] mb-1.5">
                     Celebration Details
                   </label>
                   <textarea
+                    id="banquet-story-details"
                     rows={3}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}

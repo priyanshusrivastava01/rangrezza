@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Instagram, Facebook, Youtube, Mail, Phone, MapPin } from 'lucide-react';
+import { Instagram, Mail, Phone, MapPin } from 'lucide-react';
 import { BRAND_INFO } from '../data/restaurantData';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
 
@@ -59,9 +59,7 @@ export default function Footer() {
 
             <div className="mt-6 flex items-center gap-3">
               {[
-                { icon: Instagram, label: 'Instagram @rangrezza3.0', href: BRAND_INFO.instagram },
-                { icon: Facebook, label: 'Facebook', href: 'https://facebook.com' },
-                { icon: Youtube, label: 'YouTube', href: 'https://youtube.com' },
+                { icon: Instagram, label: 'Instagram @rangrezza3.0 (opens in new tab)', href: BRAND_INFO.instagram },
               ].map((social) => {
                 const Icon = social.icon;
                 return (
@@ -69,13 +67,13 @@ export default function Footer() {
                     key={social.label}
                     href={social.href}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label={social.label}
                     whileHover={{ y: -3, scale: 1.08 }}
                     whileTap={{ scale: 0.95 }}
                     className="w-10 h-10 rounded-full bg-white text-[#C95B2B] border border-[#E5CCB2] flex items-center justify-center hover:bg-[#C95B2B] hover:text-white transition-colors shadow-sm"
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="w-4 h-4" aria-hidden="true" />
                   </motion.a>
                 );
               })}
@@ -99,7 +97,8 @@ export default function Footer() {
                     <a
                       href={loc.mapsUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${loc.title} on Google Maps (opens in new tab)`}
                       className="inline-block mt-1 text-[11px] font-semibold text-[#C95B2B] hover:underline"
                     >
                       View on Google Maps →
@@ -125,7 +124,7 @@ export default function Footer() {
                 { label: 'Neurons RestroBar', to: '/neurons' },
                 { label: 'Janta Fridge', to: '/janta-fridge' },
                 { label: 'Gallery', to: '/gallery' },
-                { label: 'Contact & Reserve', to: '/contact' },
+                { label: 'Contact & Reserve', to: '/contact#reservation' },
               ].map((link) => (
                 <li key={link.label}>
                   <Link

@@ -47,7 +47,7 @@ const GUEST_RANGE_OPTIONS = [
   'Up to 75 Guests',
   '75–150 Guests',
   '150–300 Guests',
-  '300–500 Guests (Subject to Setup)',
+  'Grand Reception (Confirm Capacity)',
 ];
 
 export function DecorExperienceSection() {

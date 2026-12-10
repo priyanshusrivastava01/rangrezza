@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PageMeta from '../components/PageMeta';
 import {
   NeuronsHero,
   WhatCanYouDoSection,
@@ -29,6 +30,11 @@ export default function NeuronsPage() {
 
   return (
     <div className="bg-[#120508] text-[#FAF5EB] overflow-x-clip">
+      <PageMeta
+        title="Neurons RestroBar Rangrezza — Park Road, Gorakhpur"
+        description="Neurons RestroBar Rangrezza at Arbit 2, Park Road, Gorakhpur — craft mocktails, flavoursome dishes, and vibrant evening celebrations."
+        canonicalPath="/neurons"
+      />
       <NeuronsHero />
       <WhatIsNeuronsSection />
       <WhatCanYouDoSection />

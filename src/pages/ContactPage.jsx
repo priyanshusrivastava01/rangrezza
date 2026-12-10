@@ -1,5 +1,7 @@
 import React, { useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { ArrowDown, MapPin, Phone } from 'lucide-react';
+import PageMeta from '../components/PageMeta';
 import usePageAnimations from '../hooks/usePageAnimations';
 import KineticPageHero from '../components/motion/KineticPageHero';
 import CinematicImageSlider from '../components/motion/CinematicImageSlider';
@@ -8,10 +10,17 @@ import { BRAND_INFO } from '../data/restaurantData';
 
 export default function ContactPage() {
   const pageRef = useRef(null);
+  const location = useLocation();
+  const preselectedSpace = location.state?.preselectedSpace || '';
   usePageAnimations(pageRef);
 
   return (
     <div ref={pageRef} className="relative overflow-x-clip">
+      <PageMeta
+        title="Contact & Reserve — Rangrezza 3.0 | Gorakhpur"
+        description="Reserve a dining pod, rooftop table, or banquet enquiry at Rangrezza 3.0, 2nd Floor, Arbit 30, Medical College Road, Gorakhpur."
+        canonicalPath="/contact"
+      />
       <KineticPageHero
         layout="concierge-split"
         variant="concierge"
@@ -28,7 +37,7 @@ export default function ContactPage() {
         pillText="2nd Floor, Arbit 30 · Medical College Road"
         titleLeading="Visit &"
         titleHighlight="Reserve"
-        subtitle="Book a sculptural bamboo dining pod, reserve our 500-guest celebration hall, or connect directly with our Gorakhpur concierge."
+        subtitle="Book a sculptural bamboo dining pod, enquire about our grand celebration hall, or connect directly with our Gorakhpur concierge."
         primaryCta={{
           label: 'Reserve Your Table',
           icon: ArrowDown,
@@ -74,7 +83,7 @@ export default function ContactPage() {
           { eyebrow: 'Ruhani Rooftop', title: 'Evening Terrace Tables', subtitle: 'Open 5:00 PM – 12:00 AM beneath the stars.', image: '/images/bright-rooftop.jpg' },
         ]}
       />
-      <ReservationSection />
+      <ReservationSection preselectedSpace={preselectedSpace} />
     </div>
   );
 }

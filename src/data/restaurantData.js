@@ -13,6 +13,11 @@ export const BRAND_INFO = {
     dining: '11:30 AM – 11:30 PM',
     rooftop: '05:00 PM – 12:00 AM',
   },
+  banquetCapacity: {
+    // Owner confirmation needed: existing copy conflicted between "300+" and "500" guests.
+    confirmedMaxGuests: null,
+    displayLabel: 'Custom Seating Layouts',
+  },
   locations: [
     {
       title: 'Rangrezza 3.0 Restaurant & Banquet Hall',
@@ -24,11 +29,13 @@ export const BRAND_INFO = {
       title: 'Rangrezza Heritage & Banquet',
       area: 'Civil Lines',
       address: 'Above Tata Westside, Civil Lines, Gorakhpur, Uttar Pradesh 273001',
+      mapsUrl: 'https://maps.google.com/?q=Above+Tata+Westside+Civil+Lines+Gorakhpur+273001',
     },
     {
       title: 'Neurons RestroBar Rangrezza',
       area: 'Park Road',
       address: 'At Arbit 2, Park Road, Gorakhpur',
+      mapsUrl: 'https://maps.google.com/?q=Arbit+2+Park+Road+Gorakhpur',
     },
   ],
 };
@@ -100,12 +107,13 @@ export const SIGNATURE_DISHES = [
   {
     id: 'botanical-elixirs',
     name: 'Smoked Saffron & Botanical Elixirs',
-    category: 'Biryani',
+    category: 'Elixirs',
     price: '₹265',
     tag: 'Craft Mocktails',
     description:
       'Signature crystal-coupe elixirs infused with Kashmiri saffron, dehydrated blood orange, rosemary, and sparkling citrus botanicals.',
     image: '/images/experience-cocktail.jpg',
+    // Optional owner-verified fields: dietary: 'Veg', allergens: []
   },
 ];
 
@@ -292,9 +300,9 @@ export const EXPERIENCES = [
     id: 'banquet-hall',
     number: '03',
     title: 'Grand Banquet Hall',
-    tag: 'Weddings & Galas · 300+ Guests',
+    tag: 'Weddings & Galas · Custom Seating',
     description:
-      'From intimate engagements and milestone anniversaries to 300-guest gala receptions, our banquet spaces pair architectural grandeur with warm hospitality.',
+      'From intimate engagements and milestone anniversaries to grand gala receptions, our banquet spaces pair architectural grandeur with warm hospitality.',
     image: '/images/hero-interior.jpg',
     secondaryImage: '/images/rangrezza-reception.jpg',
   },

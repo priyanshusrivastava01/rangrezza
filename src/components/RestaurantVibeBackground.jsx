@@ -121,11 +121,9 @@ export default function RestaurantVibeBackground({ variant = 'heritage', dark = 
         />
       </svg>
 
-      {/* Gentle Breathing Brass Horizon Rule */}
-      <motion.div
-        animate={{ opacity: [0.25, 0.65, 0.25] }}
-        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-        className="hidden lg:block absolute inset-x-14 top-7 h-px"
+      {/* Static Architectural Brass Horizon Rule */}
+      <div
+        className="hidden lg:block absolute inset-x-14 top-7 h-px opacity-45"
         style={{
           background: `linear-gradient(90deg, transparent, ${pal.rule}66 20%, ${pal.brass}88 50%, ${pal.rule}66 80%, transparent)`,
         }}

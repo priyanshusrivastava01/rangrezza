@@ -6,6 +6,7 @@ import DiningPodsShowcase from '../components/DiningPodsShowcase';
 import SignatureDishesSection from '../components/SignatureDishesSection';
 import ReservationSection from '../components/ReservationSection';
 import MagneticButton from '../components/motion/MagneticButton';
+import PageMeta from '../components/PageMeta';
 import { BRAND_INFO } from '../data/restaurantData';
 
 const POD_HERO_FRAMES = [
@@ -66,6 +67,11 @@ export default function Rangrezza3Page() {
 
   return (
     <div className="bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+      <PageMeta
+        title="Dining Pods — Rangrezza 3.0 | Arbit 30, Gorakhpur"
+        description="Step inside sculptural curved bamboo dining pods framed by backlit travertine walls at Rangrezza 3.0, 2nd Floor, Arbit 30, Medical College Road, Gorakhpur."
+        canonicalPath="/dining-pods"
+      />
       {/* 1. Full-Bleed Bright Widescreen HD Dining Pods Hero */}
       <section
         onMouseEnter={() => setIsPaused(true)}

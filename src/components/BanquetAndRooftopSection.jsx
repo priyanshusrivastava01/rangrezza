@@ -10,7 +10,7 @@ const VENUE_SPACES = [
   {
     id: 'banquet',
     title: 'Grand Banquet Hall',
-    badge: 'Weddings & Galas · 300+ Guests',
+    badge: 'Weddings & Galas · Custom Seating',
     description:
       'Architectural timber arches, crystal-warm lighting, bespoke celebration menus, and dedicated event hospitality for weddings, engagements, and corporate galas.',
     image: '/images/hero-interior.jpg',
@@ -41,6 +41,12 @@ const VENUE_SPACES = [
     gradient: 'from-[#1F5F4A] to-[#0D9488]',
   },
 ];
+
+const VENUE_RESERVATION_MAP = {
+  banquet: 'Private Banquet',
+  'ruhani-rooftop': 'Ruhani Rooftop',
+  'neurons-restrobar': 'Neurons Restrobar',
+};
 
 export default function BanquetAndRooftopSection({ onOpenReservation }) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -112,7 +118,7 @@ export default function BanquetAndRooftopSection({ onOpenReservation }) {
 
             <div className="mt-7">
               <MagneticButton
-                onClick={onOpenReservation}
+                onClick={() => onOpenReservation?.(VENUE_RESERVATION_MAP[current.id] || '')}
                 className="inline-flex items-center gap-2.5 bg-[#6D38E8] hover:bg-[#5724CC] text-white px-8 py-4 rounded-full text-xs uppercase tracking-[0.22em] font-bold shadow-xl transition-colors cursor-pointer"
               >
                 <Icon className="w-4 h-4" />

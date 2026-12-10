@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Clock, MapPin, Phone, CalendarDays, Sparkles } from 'lucide-react';
+import { AlertCircle, Check, Clock, MapPin, MessageCircle, Phone, CalendarDays, Sparkles } from 'lucide-react';
 import { BRAND_INFO } from '../data/restaurantData';
+import { DURATION_FEEDBACK, EASE_EDITORIAL } from '../data/motionConfig';
 import AnimatedImage from './motion/AnimatedImage';
 import MagneticButton from './motion/MagneticButton';
 import SequentialText from './motion/SequentialText';
@@ -15,13 +16,25 @@ const DINING_SPACES = [
   'Private Banquet',
 ];
 
+function getTodayDateString() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 export default function ReservationSection({ tightTop = false, preselectedSpace = '' }) {
+  const formId = useId();
   const [space, setSpace] = useState(DINING_SPACES[0]);
+  const todayStr = getTodayDateString();
 
   useEffect(() => {
     if (!preselectedSpace) return;
     setSpace(preselectedSpace);
+    setPrepared(false);
   }, [preselectedSpace]);
+
   const [form, setForm] = useState({
     name: '',
     mobile: '',
@@ -30,12 +43,51 @@ export default function ReservationSection({ tightTop = false, preselectedSpace 
     time: '20:00',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [prepared, setPrepared] = useState(false);
+
+  const validate = () => {
+    const nextErrors = {};
+    if (!form.name.trim()) {
+      nextErrors.name = 'Please enter your full name.';
+    }
+    const digits = form.mobile.replace(/[^\d]/g, '');
+    if (!digits || digits.length < 10 || digits.length > 15) {
+      nextErrors.mobile = 'Please enter a valid 10-digit mobile number.';
+    }
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      nextErrors.email = 'Please enter a valid email address or leave it blank.';
+    }
+    if (!form.date) {
+      nextErrors.date = 'Please choose a reservation date.';
+    } else if (form.date < todayStr) {
+      nextErrors.date = 'Please select today or a future date.';
+    }
+    if (!form.time) {
+      nextErrors.time = 'Please select an arrival time.';
+    }
+    return nextErrors;
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.mobile.trim() || !form.date) return;
-    setSubmitted(true);
+    const nextErrors = validate();
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+    setPrepared(true);
+  };
+
+  const buildWhatsAppReservationUrl = () => {
+    const lines = [
+      'Hello Rangrezza 3.0 Concierge! I would like to request a table reservation:',
+      `• Space: ${space}`,
+      `• Name: ${form.name.trim()}`,
+      `• Mobile: ${form.mobile.trim()}`,
+      form.email.trim() ? `• Email: ${form.email.trim()}` : null,
+      `• Date: ${form.date}`,
+      `• Time: ${form.time}`,
+    ].filter(Boolean);
+    return `https://wa.me/916394752711?text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
   return (
@@ -53,10 +105,10 @@ export default function ReservationSection({ tightTop = false, preselectedSpace 
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 md:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-1 lg:grid-cols-12 rounded-[2rem] overflow-hidden shadow-[0_24px_70px_-15px_rgba(35,24,18,0.16)] border border-[#E5D6C3] bg-[#FFFDF9]"
         >
           {/* Left: Deep Emerald Concierge & Dining Visual Panel */}
@@ -132,121 +184,255 @@ export default function ReservationSection({ tightTop = false, preselectedSpace 
               Book Your <span className="italic font-medium text-[#1F5F4A]">Table</span>
             </h2>
             <p className="mt-2.5 text-sm text-[#6B5444] leading-relaxed max-w-lg">
-              Select your preferred dining space and arrival time — instant confirmation from our
-              concierge.
+              Select your preferred dining space and arrival time to prepare a reservation request
+              for our concierge via WhatsApp or phone.
             </p>
 
-            {submitted ? (
-              <div className="py-12 text-center space-y-4">
-                <CheckCircle2 className="w-12 h-12 text-[#1F5F4A] mx-auto" />
-                <h3 className="font-display text-3xl font-semibold">
-                  Reservation Requested
+            {prepared ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="py-10 text-center space-y-5 bg-[#FAF7F2] rounded-2xl border border-[#E5D6C4] p-6 mt-6"
+              >
+                <MessageCircle className="w-12 h-12 text-[#1F9D55] mx-auto" aria-hidden="true" />
+                <h3 className="font-display text-3xl font-semibold text-[#231812]">
+                  Request Ready to Send
                 </h3>
-                <p className="text-sm text-[#5C4636] max-w-md mx-auto">
-                  Thank you, <strong className="text-[#231812]">{form.name}</strong>. We look
-                  forward to welcoming you to <strong>{space}</strong> on{' '}
-                  <strong>{form.date}</strong> at <strong>{form.time}</strong>.
+                <p className="text-sm text-[#5C4636] max-w-md mx-auto leading-relaxed">
+                  Online instant booking is not connected to a live reservation server yet. Please
+                  send your prepared request for <strong className="text-[#231812]">{space}</strong>{' '}
+                  on <strong>{form.date}</strong> at <strong>{form.time}</strong> directly to our
+                  concierge on WhatsApp or by phone to confirm availability.
                 </p>
-                <button
-                  onClick={() => setSubmitted(false)}
-                  className="mt-2 px-6 py-2.5 rounded-full border border-[#C95B2B] text-xs uppercase tracking-[0.2em] font-semibold text-[#C95B2B] hover:bg-[#C95B2B] hover:text-white transition-colors cursor-pointer"
-                >
-                  Book Another Table
-                </button>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                  <a
+                    href={buildWhatsAppReservationUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1F9D55] hover:bg-[#178244] text-white text-xs uppercase tracking-[0.2em] font-semibold shadow-md transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <span>Send via WhatsApp</span>
+                  </a>
+                  <a
+                    href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C95B2B] hover:bg-[#B0491E] text-white text-xs uppercase tracking-[0.2em] font-semibold shadow-md transition-colors"
+                  >
+                    <Phone className="w-4 h-4" aria-hidden="true" />
+                    <span>Call {BRAND_INFO.phone}</span>
+                  </a>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setPrepared(false)}
+                    className="mt-2 px-5 py-2 rounded-full border border-[#C95B2B] text-xs uppercase tracking-[0.2em] font-semibold text-[#C95B2B] hover:bg-[#C95B2B] hover:text-white transition-colors cursor-pointer"
+                  >
+                    Edit Reservation Details
+                  </button>
+                </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-7 space-y-6">
+              <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-6">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-[0.22em] text-[#5C4636] font-semibold mb-3">
+                  <span
+                    id={`${formId}-space-label`}
+                    className="block text-[11px] uppercase tracking-[0.22em] text-[#5C4636] font-semibold mb-3"
+                  >
                     Choose Dining Space
-                  </label>
-                  <div className="flex flex-wrap gap-2">
+                  </span>
+                  <div className="flex flex-wrap gap-2" role="group" aria-labelledby={`${formId}-space-label`}>
                     {[
                       ...(preselectedSpace && !DINING_SPACES.includes(preselectedSpace)
                         ? [preselectedSpace]
                         : []),
                       ...DINING_SPACES,
-                    ].map((item) => (
-                      <button
-                        key={item}
-                        type="button"
-                        onClick={() => setSpace(item)}
-                        className={`px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer border ${space === item
-                          ? 'bg-[#1F5F4A] text-white border-[#1F5F4A] shadow-sm'
-                          : 'bg-[#FAF7F2] text-[#3B2C22] border-[#E5D6C4] hover:border-[#1F5F4A]'
-                          }`}
-                      >
-                        {item}
-                      </button>
-                    ))}
+                    ].map((item) => {
+                      const isSelected = space === item;
+                      return (
+                        <button
+                          key={item}
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => setSpace(item)}
+                          className={`relative inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer border ${isSelected
+                            ? 'text-white border-[#1F5F4A] shadow-sm'
+                            : 'bg-[#FAF7F2] text-[#3B2C22] border-[#E5D6C4] hover:border-[#1F5F4A]'
+                            }`}
+                        >
+                          {isSelected && (
+                            <motion.span
+                              layoutId="reservation-space-pill"
+                              transition={{ duration: DURATION_FEEDBACK, ease: EASE_EDITORIAL }}
+                              className="absolute inset-0 rounded-full bg-[#1F5F4A]"
+                              aria-hidden="true"
+                            />
+                          )}
+                          {isSelected && (
+                            <Check className="relative z-10 w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          )}
+                          <span className="relative z-10">{item}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.2em] text-[#6B5444] mb-1.5 font-medium">
-                      Full Name *
+                    <label
+                      htmlFor={`${formId}-name`}
+                      className="block text-[11px] uppercase tracking-[0.2em] text-[#5C4636] mb-1.5 font-medium"
+                    >
+                      Full Name <span aria-hidden="true">*</span>
                     </label>
                     <input
+                      id={`${formId}-name`}
                       type="text"
                       required
+                      aria-required="true"
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? `${formId}-name-err` : undefined}
                       value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      onChange={(e) => {
+                        setForm({ ...form, name: e.target.value });
+                        if (errors.name) setErrors((prev) => ({ ...prev, name: '' }));
+                      }}
                       placeholder="Your full name"
-                      className="w-full bg-[#FAF7F2] border border-[#E5D6C4] rounded-xl px-4 py-3 text-sm text-[#231812] focus:outline-none focus:border-[#C95B2B]"
+                      className={`w-full bg-[#FAF7F2] border rounded-xl px-4 py-3 text-sm text-[#231812] focus:outline-none focus:border-[#C95B2B] ${
+                        errors.name ? 'border-red-600' : 'border-[#E5D6C4]'
+                      }`}
                     />
+                    {errors.name && (
+                      <p id={`${formId}-name-err`} role="alert" className="mt-1.5 text-xs text-red-700 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{errors.name}</span>
+                      </p>
+                    )}
                   </div>
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.2em] text-[#6B5444] mb-1.5 font-medium">
-                      Mobile Number *
+                    <label
+                      htmlFor={`${formId}-mobile`}
+                      className="block text-[11px] uppercase tracking-[0.2em] text-[#5C4636] mb-1.5 font-medium"
+                    >
+                      Mobile Number <span aria-hidden="true">*</span>
                     </label>
                     <input
+                      id={`${formId}-mobile`}
                       type="tel"
                       required
+                      aria-required="true"
+                      aria-invalid={Boolean(errors.mobile)}
+                      aria-describedby={errors.mobile ? `${formId}-mobile-err` : undefined}
                       value={form.mobile}
-                      onChange={(e) => setForm({ ...form, mobile: e.target.value })}
+                      onChange={(e) => {
+                        setForm({ ...form, mobile: e.target.value });
+                        if (errors.mobile) setErrors((prev) => ({ ...prev, mobile: '' }));
+                      }}
                       placeholder="+91 98XXX XXXXX"
-                      className="w-full bg-[#FAF7F2] border border-[#E5D6C4] rounded-xl px-4 py-3 text-sm text-[#231812] focus:outline-none focus:border-[#C95B2B]"
+                      className={`w-full bg-[#FAF7F2] border rounded-xl px-4 py-3 text-sm text-[#231812] focus:outline-none focus:border-[#C95B2B] ${
+                        errors.mobile ? 'border-red-600' : 'border-[#E5D6C4]'
+                      }`}
                     />
+                    {errors.mobile && (
+                      <p id={`${formId}-mobile-err`} role="alert" className="mt-1.5 text-xs text-red-700 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{errors.mobile}</span>
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.2em] text-[#6B5444] mb-1.5 font-medium">
-                      Email
+                    <label
+                      htmlFor={`${formId}-email`}
+                      className="block text-[11px] uppercase tracking-[0.2em] text-[#5C4636] mb-1.5 font-medium"
+                    >
+                      Email (Optional)
                     </label>
                     <input
+                      id={`${formId}-email`}
                       type="email"
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? `${formId}-email-err` : undefined}
                       value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      onChange={(e) => {
+                        setForm({ ...form, email: e.target.value });
+                        if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
+                      }}
                       placeholder="guest@domain.com"
-                      className="w-full bg-[#FAF7F2] border border-[#E5D6C4] rounded-xl px-4 py-3 text-sm text-[#231812] focus:outline-none focus:border-[#C95B2B]"
+                      className={`w-full bg-[#FAF7F2] border rounded-xl px-4 py-3 text-sm text-[#231812] focus:outline-none focus:border-[#C95B2B] ${
+                        errors.email ? 'border-red-600' : 'border-[#E5D6C4]'
+                      }`}
                     />
+                    {errors.email && (
+                      <p id={`${formId}-email-err`} role="alert" className="mt-1.5 text-xs text-red-700 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{errors.email}</span>
+                      </p>
+                    )}
                   </div>
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.2em] text-[#6B5444] mb-1.5 font-medium">
-                      Date *
+                    <label
+                      htmlFor={`${formId}-date`}
+                      className="block text-[11px] uppercase tracking-[0.2em] text-[#5C4636] mb-1.5 font-medium"
+                    >
+                      Date <span aria-hidden="true">*</span>
                     </label>
                     <input
+                      id={`${formId}-date`}
                       type="date"
+                      min={todayStr}
                       required
+                      aria-required="true"
+                      aria-invalid={Boolean(errors.date)}
+                      aria-describedby={errors.date ? `${formId}-date-err` : undefined}
                       value={form.date}
-                      onChange={(e) => setForm({ ...form, date: e.target.value })}
-                      className="w-full bg-[#FAF7F2] border border-[#E5D6C4] rounded-xl px-4 py-3 text-sm text-[#231812] focus:outline-none focus:border-[#C95B2B]"
+                      onChange={(e) => {
+                        setForm({ ...form, date: e.target.value });
+                        if (errors.date) setErrors((prev) => ({ ...prev, date: '' }));
+                      }}
+                      className={`w-full bg-[#FAF7F2] border rounded-xl px-4 py-3 text-sm text-[#231812] focus:outline-none focus:border-[#C95B2B] ${
+                        errors.date ? 'border-red-600' : 'border-[#E5D6C4]'
+                      }`}
                     />
+                    {errors.date && (
+                      <p id={`${formId}-date-err`} role="alert" className="mt-1.5 text-xs text-red-700 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{errors.date}</span>
+                      </p>
+                    )}
                   </div>
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.2em] text-[#6B5444] mb-1.5 font-medium">
-                      Time *
+                    <label
+                      htmlFor={`${formId}-time`}
+                      className="block text-[11px] uppercase tracking-[0.2em] text-[#5C4636] mb-1.5 font-medium"
+                    >
+                      Time <span aria-hidden="true">*</span>
                     </label>
                     <input
+                      id={`${formId}-time`}
                       type="time"
                       required
+                      aria-required="true"
+                      aria-invalid={Boolean(errors.time)}
+                      aria-describedby={errors.time ? `${formId}-time-err` : undefined}
                       value={form.time}
-                      onChange={(e) => setForm({ ...form, time: e.target.value })}
-                      className="w-full bg-[#FAF7F2] border border-[#E5D6C4] rounded-xl px-4 py-3 text-sm text-[#231812] focus:outline-none focus:border-[#C95B2B]"
+                      onChange={(e) => {
+                        setForm({ ...form, time: e.target.value });
+                        if (errors.time) setErrors((prev) => ({ ...prev, time: '' }));
+                      }}
+                      className={`w-full bg-[#FAF7F2] border rounded-xl px-4 py-3 text-sm text-[#231812] focus:outline-none focus:border-[#C95B2B] ${
+                        errors.time ? 'border-red-600' : 'border-[#E5D6C4]'
+                      }`}
                     />
+                    {errors.time && (
+                      <p id={`${formId}-time-err`} role="alert" className="mt-1.5 text-xs text-red-700 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{errors.time}</span>
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -254,8 +440,8 @@ export default function ReservationSection({ tightTop = false, preselectedSpace 
                   type="submit"
                   className="w-full py-4 bg-[#C95B2B] hover:bg-[#B0491E] text-white rounded-full text-xs uppercase tracking-[0.25em] font-semibold flex items-center justify-center gap-2.5 shadow-lg shadow-[#C95B2B]/20 transition-colors cursor-pointer"
                 >
-                  <CalendarDays className="w-4 h-4" />
-                  <span>Confirm Reservation</span>
+                  <CalendarDays className="w-4 h-4" aria-hidden="true" />
+                  <span>Prepare Reservation Request</span>
                 </MagneticButton>
               </form>
             )}

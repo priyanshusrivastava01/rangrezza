@@ -250,10 +250,10 @@ export function WhatIsBanquetSection() {
                 <span>Venue Capacity</span>
               </div>
               <p className="font-display text-3xl font-bold text-[#1E1510] mt-2">
-                Up To 500 Guests
+                Flexible Seating Layouts
               </p>
               <p className="text-xs text-[#6B5749] mt-1">
-                Stated hall capacity, subject to your chosen event setup &amp; seating arrangement.
+                Adaptable hall capacity depending on your chosen event setup &amp; seating arrangement — confirm exact guest count with our team.
               </p>
             </div>
 

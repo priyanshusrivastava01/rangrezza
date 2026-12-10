@@ -1,20 +1,37 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import { EXPERIENCES } from '../data/restaurantData';
+import { DURATION_FEEDBACK, DURATION_TRANSITION, EASE_EDITORIAL } from '../data/motionConfig';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
+
+const SPACE_RESERVATION_MAP = {
+  'dining-pods': '02 Guests · Pod',
+  'ruhani-rooftop': 'Ruhani Rooftop',
+  'banquet-hall': 'Private Banquet',
+  'heritage-lounge': '04 Guests · Table',
+};
 
 export default function ExperienceSection({ onOpenReservation }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [isTabHidden, setIsTabHidden] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const shouldPause = paused || isTabHidden || prefersReducedMotion;
 
   useEffect(() => {
-    if (paused) return;
+    const onVisibility = () => setIsTabHidden(document.visibilityState === 'hidden');
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (shouldPause) return undefined;
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % EXPERIENCES.length);
-    }, 5500);
+    }, 6000);
     return () => clearInterval(timer);
-  }, [paused]);
+  }, [shouldPause]);
 
   const current = EXPERIENCES[activeIdx];
   const nextItem = EXPERIENCES[(activeIdx + 1) % EXPERIENCES.length];
@@ -29,6 +46,12 @@ export default function ExperienceSection({ onOpenReservation }) {
       id="experience"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setPaused(false);
+        }
+      }}
       className="relative overflow-hidden bg-[#F4ECE0] text-[#1E1510] py-12 md:py-16 border-t border-[#E3D5C3]"
     >
       <RestaurantVibeBackground variant="botanical" />
@@ -46,20 +69,34 @@ export default function ExperienceSection({ onOpenReservation }) {
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex flex-wrap items-center gap-1.5 bg-[#FFFDF9] p-1 rounded-full border border-[#DFD1BE]">
-              {EXPERIENCES.map((exp, idx) => (
-                <button
-                  key={exp.id}
-                  type="button"
-                  onClick={() => setActiveIdx(idx)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                    idx === activeIdx
-                      ? 'bg-[#1F5F4A] text-white'
-                      : 'text-[#4E3D31] hover:bg-[#FAF5EB]'
-                  }`}
-                >
-                  {exp.number} · {exp.title.replace('Rangrezza 3.0 ', '')}
-                </button>
-              ))}
+              {EXPERIENCES.map((exp, idx) => {
+                const isSelected = idx === activeIdx;
+                return (
+                  <button
+                    key={exp.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setActiveIdx(idx)}
+                    className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'text-white'
+                        : 'text-[#4E3D31] hover:bg-[#FAF5EB]'
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="experience-tab-active"
+                        transition={{ duration: DURATION_FEEDBACK, ease: EASE_EDITORIAL }}
+                        className="absolute inset-0 rounded-full bg-[#1F5F4A]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {exp.number} · {exp.title.replace('Rangrezza 3.0 ', '')}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="flex items-center gap-2">
@@ -86,41 +123,54 @@ export default function ExperienceSection({ onOpenReservation }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <div className="lg:col-span-8 relative group bg-[#FFFDF9] p-2.5 rounded-2xl shadow-lg border border-[#DFD1BE]">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#1E1510]">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.img
                   key={current.image}
                   src={current.image}
                   alt={current.title}
-                  initial={{ opacity: 0, x: '4%', scale: 1.04 }}
-                  animate={{ opacity: 1, x: '0%', scale: 1 }}
-                  exit={{ opacity: 0, x: '-4%' }}
-                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { opacity: 0.65, scale: 1.04, clipPath: 'inset(0% 0% 0% 10%)' }
+                  }
+                  animate={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.52, ease: EASE_EDITORIAL }}
                   className={`w-full h-full object-cover ${
                     current.image.includes('about-chef') ? 'object-top' : 'object-center'
-                  } img-vibrant rotate-180-lr`}
+                  } img-vibrant`}
                 />
               </AnimatePresence>
               <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#1E1510]/85 via-[#1E1510]/15 to-transparent pointer-events-none" />
 
               <div className="hidden md:flex absolute bottom-6 left-6 right-6 flex-row items-end justify-between gap-4">
-                <div className="max-w-lg">
-                  <span className="text-[11px] uppercase tracking-[0.24em] font-semibold text-[#E5A93B]">
-                    {current.number} · {current.tag}
-                  </span>
-                  <h3 className="font-display text-4xl text-white font-medium mt-1">
-                    {current.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-white/85 leading-relaxed">
-                    {current.description}
-                  </p>
-                </div>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={current.id}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: DURATION_TRANSITION, ease: EASE_EDITORIAL }}
+                    className="max-w-lg"
+                  >
+                    <span className="text-[11px] uppercase tracking-[0.24em] font-semibold text-[#E5A93B]">
+                      {current.number} · {current.tag}
+                    </span>
+                    <h3 className="font-display text-4xl text-white font-medium mt-1">
+                      {current.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-white/85 leading-relaxed">
+                      {current.description}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
                 <button
                   type="button"
-                  onClick={onOpenReservation}
+                  onClick={() => onOpenReservation?.(SPACE_RESERVATION_MAP[current.id] || '')}
                   className="inline-flex items-center gap-2 bg-[#B84A24] hover:bg-[#9C3B1A] text-white px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold transition-colors cursor-pointer shrink-0"
                 >
                   <span>Book This Space</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -134,7 +184,7 @@ export default function ExperienceSection({ onOpenReservation }) {
               </p>
               <button
                 type="button"
-                onClick={onOpenReservation}
+                onClick={() => onOpenReservation?.(SPACE_RESERVATION_MAP[current.id] || '')}
                 className="inline-flex items-center justify-center gap-2 bg-[#B84A24] text-white px-6 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold cursor-pointer self-start"
               >
                 <span>Book This Space</span>
@@ -146,15 +196,15 @@ export default function ExperienceSection({ onOpenReservation }) {
           <div className="lg:col-span-4 flex flex-col gap-5">
             <div className="flex-1 bg-[#FFFDF9] p-2 rounded-2xl shadow-md border border-[#DFD1BE]">
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#1E1510]">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.img
                     key={current.secondaryImage}
                     src={current.secondaryImage}
                     alt={current.tag}
-                    initial={{ opacity: 0, scale: 1.06 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.04 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.55 }}
+                    transition={{ duration: 0.48, delay: prefersReducedMotion ? 0 : 0.1, ease: EASE_EDITORIAL }}
                     className="w-full h-full object-cover object-center img-vibrant"
                   />
                 </AnimatePresence>

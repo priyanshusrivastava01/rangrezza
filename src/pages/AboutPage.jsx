@@ -6,6 +6,7 @@ import KineticPageHero from '../components/motion/KineticPageHero';
 import SequentialText from '../components/motion/SequentialText';
 import RestaurantVibeBackground from '../components/RestaurantVibeBackground';
 import { BRAND_INFO } from '../data/restaurantData';
+import PageMeta from '../components/PageMeta';
 
 function WordReveal({
   text,
@@ -144,7 +145,7 @@ const TIMELINE_CHAPTERS = [
     title: 'Unveiling Rangrezza 3.0',
     location: '2nd Floor, Arbit 30 · Medical College Road',
     summary:
-      'Sculptural bamboo dining pods, sunlit travertine walls, the open-air Ruhani Rooftop, and a 500-guest luxury banquet hall.',
+      'Sculptural bamboo dining pods, sunlit travertine walls, the open-air Ruhani Rooftop, and a spacious luxury banquet hall.',
     highlight: 'Pods, Sunset Terrace & Pillarless Gala Hall Under One Roof',
     image: '/images/bright-hero.jpg',
     inset: '/images/bright-rooftop.jpg',
@@ -156,7 +157,7 @@ const DESTINATIONS = [
     tag: '01 · Flagship Dining & Events',
     name: 'Rangrezza 3.0 & Banquet',
     address: '2nd Floor, Arbit 30, Medical College Road',
-    detail: 'Bamboo Dining Pods · Ruhani Rooftop · 500-Guest Celebration Hall',
+    detail: 'Bamboo Dining Pods · Ruhani Rooftop · Grand Celebration Hall',
     image: '/images/bright-hero.jpg',
     to: '/dining-pods',
     cta: 'Explore Pods',
@@ -199,8 +200,8 @@ const CRAFT_PILLARS = [
   {
     icon: Utensils,
     tag: '03 · Abundant Hospitality',
-    title: 'Feasts For Two To Five Hundred',
-    desc: 'Equally attentive whether plating a single saffron rabri jalebi or hosting a grand 500-guest wedding reception.',
+    title: 'Feasts For Intimate Tables & Grand Galas',
+    desc: 'Equally attentive whether plating a single saffron rabri jalebi or hosting a full wedding reception.',
     image: '/images/rangrezza-platter-real.jpg',
   },
 ];
@@ -243,6 +244,11 @@ export default function AboutPage() {
 
   return (
     <div className="bg-[#FFFDF9] text-[#231812] overflow-x-clip">
+      <PageMeta
+        title="About Rangrezza 3.0 — Our Story & Hospitality Group | Gorakhpur"
+        description="Founded in 2018 in Gorakhpur, Rangrezza Hospitality unites Rangrezza 3.0, Rangrezza Heritage & Banquet, Neurons RestroBar, and Janta Fridge."
+        canonicalPath="/about"
+      />
       {/* 1. HERITAGE CHRONICLE HERO (Split Stage + Compass Architecture + Moving Archival Reel) */}
       <KineticPageHero
         layout="chronicle-stage"
@@ -287,7 +293,7 @@ export default function AboutPage() {
             {[
               { value: '2018', label: 'Founded in Civil Lines' },
               { value: '3 Icons', label: 'Across Gorakhpur' },
-              { value: '500+', label: 'Banquet Guest Scale' },
+              { value: 'Banquet', label: 'Grand Celebration Hall' },
               { value: 'Daily', label: 'Janta Fridge Seva' },
             ].map((stat) => (
               <div key={stat.label} className="px-2">
@@ -317,7 +323,7 @@ export default function AboutPage() {
           '2020 · Janta Fridge Drive',
           '2022 · Neurons RestroBar',
           '2024 · Rangrezza 3.0 & Rooftop',
-          '500+ Banquet Celebrations',
+          'Grand Banquet Celebrations',
           'Serving Gorakhpur With Pride',
         ]}
       />

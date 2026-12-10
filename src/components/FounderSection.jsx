@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { BadgeCheck, Globe, Instagram } from 'lucide-react';
 import SequentialText from './motion/SequentialText';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
+import { EASE_PREMIUM, MOTION_SLOW, VIEWPORT_ONCE } from '../data/motionConfig';
 
 const VENTURES = [
   { label: '@rangrezza3.0', to: '/dining-pods' },
@@ -14,6 +15,8 @@ const VENTURES = [
 ];
 
 export default function FounderSection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       id="founder"
@@ -25,7 +28,25 @@ export default function FounderSection() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-jaipur-lattice opacity-45 -z-[1]" />
           {/* Left: Museum-Framed Portrait */}
           <div className="lg:col-span-4 flex flex-col items-center text-center">
-            <div className="relative w-64 sm:w-72 aspect-square rounded-full p-2 border border-[#E5A93B]/60 shadow-md bg-[#FAF6EE]">
+            <div className="relative w-64 sm:w-72 aspect-square rounded-full p-2 border border-[#E5A93B]/35 shadow-md bg-[#FAF6EE]">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 100 100"
+                className="pointer-events-none absolute inset-0 w-full h-full -rotate-90"
+              >
+                <motion.circle
+                  cx="50"
+                  cy="50"
+                  r="49"
+                  fill="none"
+                  stroke="#E5A93B"
+                  strokeWidth="0.9"
+                  initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.4 }}
+                  whileInView={{ pathLength: 1, opacity: 1 }}
+                  viewport={VIEWPORT_ONCE}
+                  transition={{ duration: MOTION_SLOW * 1.25, ease: EASE_PREMIUM }}
+                />
+              </svg>
               <div className="w-full h-full rounded-full overflow-hidden">
                 <img
                   src="/images/E.png"
@@ -48,10 +69,10 @@ export default function FounderSection() {
 
           {/* Right: Entrepreneur Story, Stats & Ventures */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.7 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-8"
           >
             <span className="text-[11px] uppercase tracking-[0.28em] text-[#B84A24] font-semibold block">

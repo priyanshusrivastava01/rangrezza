@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import FallingVegetablesCanvas from './FallingVegetablesCanvas';
@@ -62,6 +63,16 @@ export default function CulinaryPocketShowcase() {
   const [burstCount, setBurstCount] = useState(0);
   const [spotIdx, setSpotIdx] = useState(0);
   const [cardWidth, setCardWidth] = useState(540);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isTabHidden, setIsTabHidden] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const shouldPause = isPaused || isTabHidden || prefersReducedMotion;
+
+  useEffect(() => {
+    const onVisibility = () => setIsTabHidden(document.visibilityState === 'hidden');
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
 
   useEffect(() => {
     const el = pocketRef.current;
@@ -86,24 +97,21 @@ export default function CulinaryPocketShowcase() {
   }, []);
 
   useEffect(() => {
+    if (shouldPause) return undefined;
     const timer = setInterval(() => {
       setSpotIdx((i) => (i + 1) % SPOTLIGHT_DISHES.length);
-    }, 4500);
+    }, 5500);
     return () => clearInterval(timer);
-  }, []);
+  }, [shouldPause]);
 
   const spot = SPOTLIGHT_DISHES[spotIdx];
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
     const isCompact = cardWidth < 460;
     const spreadScale = isCompact ? 0.84 : 1;
     const radiusScale = isCompact ? Math.max(0.62, Math.min(0.8, (cardWidth - 86) / 315)) : 1;
     const maxX = Math.max(84, cardWidth / 2 - (isCompact ? 38 : 54));
     const maxY = isCompact ? 156 : 215;
-    const floatOffset = isCompact ? 8 : 14;
 
     const ctx = gsap.context(() => {
       vegRefs.current.forEach((el, idx) => {
@@ -113,29 +121,25 @@ export default function CulinaryPocketShowcase() {
         const dist = item.dist * radiusScale;
         const tx = Math.max(-maxX, Math.min(maxX, Math.sin(rad) * dist));
         const ty = -Math.min(maxY, Math.cos(rad) * dist);
+        const rot = idx % 2 === 0 ? 8 : -8;
+
+        if (prefersReducedMotion) {
+          gsap.set(el, { x: tx, y: ty, scale: 1, opacity: 1, rotation: rot });
+          return;
+        }
 
         gsap.fromTo(
           el,
-          { x: 0, y: 20, scale: 0.35, opacity: 0, rotation: 0 },
+          { x: 0, y: 14, scale: 0.75, opacity: 0, rotation: 0 },
           {
             x: tx,
             y: ty,
             scale: 1,
             opacity: 1,
-            rotation: idx % 2 === 0 ? 18 : -18,
-            duration: 1.15,
-            delay: idx * 0.08,
-            ease: 'back.out(1.6)',
-            onComplete: () => {
-              gsap.to(el, {
-                y: ty + floatOffset,
-                rotation: idx % 2 === 0 ? -10 : 10,
-                duration: 2.2 + idx * 0.2,
-                repeat: -1,
-                yoyo: true,
-                ease: 'sine.inOut',
-              });
-            },
+            rotation: rot,
+            duration: 0.65,
+            delay: idx * 0.05,
+            ease: 'power3.out',
           }
         );
       });
@@ -147,10 +151,20 @@ export default function CulinaryPocketShowcase() {
       });
       ctx.revert();
     };
-  }, [burstCount, cardWidth]);
+  }, [burstCount, cardWidth, prefersReducedMotion]);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B23] via-[#13362C] to-[#0A1E18] text-[#FFF8EE] py-12 md:py-16">
+    <section
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setIsPaused(false);
+        }
+      }}
+      className="relative overflow-hidden bg-gradient-to-br from-[#0F2B23] via-[#13362C] to-[#0A1E18] text-[#FFF8EE] py-12 md:py-16"
+    >
       <RestaurantVibeBackground variant="seva" dark />
       <FallingVegetablesCanvas count={14} />
 
@@ -191,14 +205,23 @@ export default function CulinaryPocketShowcase() {
             </div>
           </div>
 
-          {/* Center Spotlighted Floating Dish */}
+          {/* Center Spotlighted Dish */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-[290px] sm:max-w-[352px] rounded-[32px] p-2.5 bg-white/10 backdrop-blur-md border border-[#E5A93B]/45 shadow-[0_30px_80px_rgba(0,0,0,0.55)] animate-image-ud">
-              <img
-                src={spot.image}
-                alt={spot.title}
-                className="w-full aspect-[4/3] object-cover rounded-[24px] img-vibrant rotate-180-lr"
-              />
+            <div className="relative w-full max-w-[290px] sm:max-w-[352px] rounded-[32px] p-2.5 bg-white/10 backdrop-blur-md border border-[#E5A93B]/45 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-[#1E1510]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={spot.image}
+                    src={spot.image}
+                    alt={`${spot.title} ${spot.highlight}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="w-full h-full object-cover img-vibrant"
+                  />
+                </AnimatePresence>
+              </div>
             </div>
           </div>
 

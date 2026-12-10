@@ -97,7 +97,7 @@ export const BANQUET_EVENTS = [
     code: '04',
     title: 'Marriage & Wedding',
     group: 'Weddings & Ceremonies',
-    highlight: 'Complete indoor celebration venue up to 500 guests',
+    highlight: 'Complete indoor celebration venue with flexible seating',
     description:
       'Host timeless marriage ceremonies, stage blessings, and grand wedding feasts in an air-conditioned celebration hall built for family togetherness.',
     image: '/images/event-wedding.jpg',
@@ -214,7 +214,7 @@ export const BOOKING_STEPS = [
     step: 'STEP 03',
     title: 'Discuss Your Arrangements',
     summary:
-      'Walk through preferred dates, estimated guest count (up to 500 subject to layout), and hall setup details with our coordinator.',
+      'Walk through preferred dates, estimated guest count, and hall setup details with our coordinator.',
     image: '/images/banquet-seating.jpg',
   },
   {
@@ -281,8 +281,8 @@ export const WHY_CHOOSE_BANQUET = [
   },
   {
     code: '02',
-    title: 'Capacity For Up To 500 Guests',
-    desc: 'Stated maximum capacity of up to 500 guests, adaptable depending on event seating style.',
+    title: 'Flexible Guest Capacity',
+    desc: 'Spacious indoor celebration hall adaptable for intimate family gatherings and grand receptions depending on event seating style.',
     image: '/images/banquet-seating.jpg',
   },
   {

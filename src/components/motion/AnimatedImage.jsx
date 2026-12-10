@@ -3,28 +3,28 @@ import { motion } from 'framer-motion';
 
 const VARIANTS = {
   curtain: {
-    initial: { clipPath: 'inset(0% 0% 18% 0%)', scale: 1.06 },
-    animate: { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 },
+    initial: { opacity: 0.9, scale: 1.03 },
+    animate: { opacity: 1, scale: 1 },
   },
   circle: {
-    initial: { scale: 0.92 },
-    animate: { scale: 1 },
+    initial: { opacity: 0.9, scale: 0.98 },
+    animate: { opacity: 1, scale: 1 },
   },
   'clip-left': {
-    initial: { clipPath: 'inset(0% 18% 0% 0%)', scale: 1.05 },
-    animate: { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 },
+    initial: { opacity: 0.9, scale: 1.02 },
+    animate: { opacity: 1, scale: 1 },
   },
   'clip-up': {
-    initial: { clipPath: 'inset(18% 0% 0% 0%)', scale: 1.05 },
-    animate: { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 },
+    initial: { opacity: 0.9, scale: 1.02 },
+    animate: { opacity: 1, scale: 1 },
   },
   'zoom-out': {
-    initial: { scale: 1.12 },
-    animate: { scale: 1 },
+    initial: { opacity: 0.9, scale: 1.04 },
+    animate: { opacity: 1, scale: 1 },
   },
   'perspective-3d': {
-    initial: { rotateX: 8, scale: 0.96 },
-    animate: { rotateX: 0, scale: 1 },
+    initial: { opacity: 0.9, scale: 0.98 },
+    animate: { opacity: 1, scale: 1 },
   },
 };
 
@@ -38,7 +38,6 @@ export default function AnimatedImage({
   delay = 0,
   priority = false,
   fallbackSrc = '/images/bright-hero.jpg',
-  flip = 'lr', // 'lr' | 'ud' | 'none'
 }) {
   const [currentSrc, setCurrentSrc] = useState(src);
   const preset = VARIANTS[reveal] || VARIANTS.curtain;
@@ -47,20 +46,16 @@ export default function AnimatedImage({
     setCurrentSrc(src);
   }, [src]);
 
-  const flipClass =
-    flip === 'lr' ? 'rotate-180-lr' : flip === 'ud' ? 'rotate-180-ud' : '';
-
   return (
     <div
       className={`relative overflow-hidden bg-[#F3E7D8] ${aspectClass} ${containerClass}`}
-      style={{ perspective: '1200px' }}
     >
       <motion.img
         src={currentSrc}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
-        decoding="sync"
+        decoding="async"
         onError={() => {
           if (currentSrc !== fallbackSrc) {
             setCurrentSrc(fallbackSrc);
@@ -68,13 +63,13 @@ export default function AnimatedImage({
         }}
         initial={preset.initial}
         whileInView={preset.animate}
-        viewport={{ once: true, amount: 0.01 }}
+        viewport={{ once: true, amount: 0.08 }}
         transition={{
-          duration: 0.75,
-          delay,
+          duration: 0.55,
+          delay: Math.min(delay, 0.2),
           ease: [0.22, 1, 0.36, 1],
         }}
-        className={`w-full h-full object-cover img-vibrant ${flipClass} ${imgClass}`}
+        className={`w-full h-full object-cover img-vibrant ${imgClass}`}
       />
     </div>
   );

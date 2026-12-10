@@ -5,12 +5,18 @@ import KineticPageHero from '../components/motion/KineticPageHero';
 import BanquetAndRooftopSection from '../components/BanquetAndRooftopSection';
 import TestimonialsSection from '../components/TestimonialsSection';
 import { BRAND_INFO } from '../data/restaurantData';
+import PageMeta from '../components/PageMeta';
 
 export default function RuhaniRooftopPage() {
   const navigate = useNavigate();
 
   return (
     <div className="bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+      <PageMeta
+        title="Ruhani Rooftop — Open-Air Terrace | Rangrezza 3.0 Gorakhpur"
+        description="Ruhani Rooftop at Rangrezza 3.0, Arbit 30, Gorakhpur — open-sky pergola dining, brass pendant lanterns, and charcoal grill evenings."
+        canonicalPath="/ruhani-rooftop"
+      />
       <KineticPageHero
         layout="rooftop-vista"
         variant="twilight"
@@ -32,7 +38,7 @@ export default function RuhaniRooftopPage() {
         primaryCta={{
           label: 'Reserve Terrace Table',
           icon: Calendar,
-          onClick: () => navigate('/contact'),
+          onClick: () => navigate('/contact#reservation', { state: { preselectedSpace: 'Ruhani Rooftop' } }),
           textColor: '#0F1D1F',
         }}
         secondaryCta={{
@@ -68,7 +74,7 @@ export default function RuhaniRooftopPage() {
       />
 
       <div id="rooftop-spaces">
-        <BanquetAndRooftopSection onOpenReservation={() => navigate('/contact')} />
+        <BanquetAndRooftopSection onOpenReservation={(space) => navigate('/contact#reservation', { state: { preselectedSpace: space || 'Ruhani Rooftop' } })} />
       </div>
       <TestimonialsSection />
     </div>

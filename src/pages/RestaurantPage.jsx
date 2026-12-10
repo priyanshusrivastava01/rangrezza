@@ -8,6 +8,7 @@ import ChefSpecialSection from '../components/ChefSpecialSection';
 import CulinaryPocketShowcase from '../components/motion/CulinaryPocketShowcase';
 import CinematicImageSlider from '../components/motion/CinematicImageSlider';
 import RestaurantVibeBackground from '../components/RestaurantVibeBackground';
+import PageMeta from '../components/PageMeta';
 import { BRAND_INFO, FULL_MENU_CATEGORIES, MENU_PDF_URL } from '../data/restaurantData';
 
 const MENU_GROUPS = ['All', 'Drinks & Shakes', 'Quick Bites & World', 'Tandoor & Kebabs', 'Chinese', 'Indian Mains', 'Breads, Biryani & Sweets'];
@@ -30,6 +31,11 @@ export default function RestaurantPage() {
 
   return (
     <div ref={pageRef} className="relative overflow-x-clip">
+      <PageMeta
+        title="Signature Menu — Rangrezza 3.0 | Gorakhpur"
+        description="Explore Rangrezza 3.0's signature menu: copper-handi dum biryanis, charcoal tandoor kebabs, world kitchen plates, smoked saffron elixirs, and royal desserts."
+        canonicalPath="/menu"
+      />
       <KineticPageHero
         layout="floating-triptych"
         variant="culinary"
@@ -124,11 +130,12 @@ export default function RestaurantPage() {
           </div>
 
           <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter menu categories">
               {MENU_GROUPS.map((g) => (
                 <button
                   key={g}
                   type="button"
+                  aria-pressed={group === g}
                   onClick={() => setGroup(g)}
                   className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                     group === g
@@ -142,38 +149,75 @@ export default function RestaurantPage() {
             </div>
 
             <div className="relative w-full sm:w-64 shrink-0">
-              <Search className="w-4 h-4 text-[#7A5E4B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#7A5E4B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+              <label htmlFor="menu-category-search" className="sr-only">
+                Search menu dishes or categories
+              </label>
               <input
+                id="menu-category-search"
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search dishes or category..."
-                aria-label="Search menu categories"
-                className="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-[#E7D4B0] text-xs text-[#231812] placeholder:text-[#9A8472] focus:outline-none focus:border-[#C95B2B]"
+                className="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-[#E7D4B0] text-xs text-[#231812] placeholder:text-[#7A5E4B] focus:outline-none focus:border-[#C95B2B]"
               />
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visibleCats.map((cat) => (
-              <div
-                key={cat.title}
-                className="group overflow-hidden rounded-2xl border border-[#EFE0C4] bg-white shadow-sm p-2 aspect-[4/3]"
-              >
-                <img
-                  src={cat.image}
-                  alt={cat.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-            ))}
-          </div>
+          {visibleCats.length === 0 ? (
+            <div className="mt-8 rounded-2xl border border-[#EFE0C4] bg-white p-8 text-center">
+              <p className="font-display text-2xl text-[#231812]">No matching dishes found</p>
+              <p className="mt-2 text-sm text-[#5C4636]">
+                Try clearing your search or selecting &ldquo;All&rdquo; categories.
+              </p>
+            </div>
+          ) : (
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {visibleCats.map((cat) => (
+                <article
+                  key={cat.title}
+                  className="group overflow-hidden rounded-2xl border border-[#EFE0C4] bg-white shadow-sm flex flex-col"
+                >
+                  <div className="p-2">
+                    <div className="aspect-[4/3] overflow-hidden rounded-xl bg-[#FAF5EB]">
+                      <img
+                        src={cat.image}
+                        alt={`${cat.title} — Rangrezza 3.0 menu category`}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </div>
+                  <div className="px-5 pt-2 pb-5 flex-1 flex flex-col">
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-[#C95B2B] font-bold">
+                      {cat.group}
+                    </span>
+                    <h3 className="mt-1 font-display text-2xl font-semibold text-[#1F5F4A]">
+                      {cat.title}
+                    </h3>
+                    <ul className="mt-3 space-y-2 text-xs text-[#3B2C22] leading-relaxed">
+                      {cat.items.map((item) => (
+                        <li
+                          key={item.name}
+                          className="border-b border-[#F3E5CE] pb-1.5 last:border-0 flex items-baseline justify-between gap-2"
+                        >
+                          <span>{item.name}</span>
+                          {item.price && (
+                            <span className="font-semibold text-[#1E1510] shrink-0">{item.price}</span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       <CulinaryPocketShowcase />
-      <ChefSpecialSection onOpenReservation={() => navigate('/contact')} />
+      <ChefSpecialSection onOpenReservation={() => navigate('/contact#reservation', { state: { preselectedSpace: '04 Guests · Table' } })} />
     </div>
   );
 }

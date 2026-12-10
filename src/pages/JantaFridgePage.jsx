@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PageMeta from '../components/PageMeta';
 import { JantaIntroHero } from '../components/janta/JantaSectionsIntro';
 import {
   FoundersVisionSection,
@@ -20,6 +21,11 @@ export default function JantaFridgePage() {
 
   return (
     <div className="bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+      <PageMeta
+        title="Janta Fridge — Community Food Initiative | Rangrezza Gorakhpur"
+        description="Janta Fridge by Rangrezza Hospitality in Gorakhpur — a community food sharing initiative bridging surplus meals with those in need."
+        canonicalPath="/janta-fridge"
+      />
       <JantaIntroHero onJumpParticipate={() => scrollToParticipate('General Janta Fridge Enquiry')} />
       <WhatIsJantaFridgeSection />
       <FoundersVisionSection />

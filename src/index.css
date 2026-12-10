@@ -36,6 +36,16 @@
   h1, h2, h3 {
     letter-spacing: -0.02em;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid #C95B2B;
+    outline-offset: 2px;
+  }
 }
 
 .font-display {
@@ -365,61 +375,28 @@
   }
 }
 
-.rotate-180-lr {
-  animation: kineticRotate180LR 12s ease-in-out infinite;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.rotate-180-lr-delayed {
-  animation: kineticRotate180LR 13.5s ease-in-out 2.6s infinite;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.rotate-180-ud {
-  animation: kineticRotate180UD 13s ease-in-out 1.2s infinite;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.rotate-180-ud-delayed {
-  animation: kineticRotate180UD 14.5s ease-in-out 3.4s infinite;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.rotate-180-lr:hover,
-.rotate-180-lr-delayed:hover {
-  animation-play-state: paused;
-  transform: perspective(1200px) rotateY(180deg);
-}
-
-.rotate-180-ud:hover,
-.rotate-180-ud-delayed:hover {
-  animation-play-state: paused;
-  transform: perspective(1200px) rotateX(180deg);
-}
-
-.animate-image-ud {
-  animation: imageFloatUD 5.5s ease-in-out infinite;
-}
-
-.animate-image-ud-slow {
-  animation: imageFloatUD 7s ease-in-out infinite;
-}
-
+.rotate-180-lr,
+.rotate-180-lr-delayed,
+.rotate-180-ud,
+.rotate-180-ud-delayed,
+.animate-image-ud,
+.animate-image-ud-slow,
 .animate-image-lr {
-  animation: imageGlideLR 6.5s ease-in-out infinite;
+  animation: none;
+  transform: none;
 }
 
 .animate-marquee-left {
   display: flex;
   width: max-content;
-  animation: marqueeLeft 32s linear infinite;
+  animation: marqueeLeft 46s linear infinite;
   will-change: transform;
 }
 
 .animate-marquee-right {
   display: flex;
   width: max-content;
-  animation: marqueeRight 36s linear infinite;
+  animation: marqueeRight 48s linear infinite;
   will-change: transform;
 }
 
@@ -561,11 +538,26 @@ footer::before {
 }
 
 .marquee-wrapper:hover .animate-marquee-left,
-.marquee-wrapper:hover .animate-marquee-right {
+.marquee-wrapper:hover .animate-marquee-right,
+.marquee-wrapper:focus-within .animate-marquee-left,
+.marquee-wrapper:focus-within .animate-marquee-right {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-on-scroll,
+  .reveal-scale,
+  .animate-hero-up,
+  .animate-hero-up-delay-1,
+  .animate-hero-up-delay-2 {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
   .animate-bg-drift,
   .animate-bg-wave,
   .animate-float-orb,
@@ -584,7 +576,9 @@ footer::before {
   .rotate-180-ud,
   .rotate-180-ud-delayed,
   .animate-marquee-left,
-  .animate-marquee-right {
+  .animate-marquee-right,
+  .animate-blob-morph,
+  .animate-dash-flow {
     animation: none !important;
     transform: none !important;
   }

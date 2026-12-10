@@ -1,7 +1,8 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import SequentialText from './motion/SequentialText';
 import RestaurantVibeBackground from './RestaurantVibeBackground';
+import { DURATION_REVEAL, EASE_EDITORIAL, VIEWPORT_ONCE } from '../data/motionConfig';
 
 const STORY_CARDS = [
   {
@@ -27,8 +28,29 @@ const STORY_CARDS = [
 ];
 
 export default function AboutSection() {
+  const sectionRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const enableParallax = isDesktop && !prefersReducedMotion;
+  const yEven = useTransform(scrollYProgress, [0, 1], enableParallax ? [14, -14] : [0, 0]);
+  const yOdd = useTransform(scrollYProgress, [0, 1], enableParallax ? [-10, 10] : [0, 0]);
+
   return (
     <section
+      ref={sectionRef}
       id="about"
       className="relative overflow-hidden bg-[#F6EFE4] text-[#1E1510] py-12 md:py-16 border-b border-[#E3D5C3]"
     >
@@ -73,22 +95,31 @@ export default function AboutSection() {
           {STORY_CARDS.map((card, idx) => (
             <motion.div
               key={card.label}
-              initial={{ opacity: 0, y: 20 }}
+              style={{ y: idx % 2 === 0 ? yEven : yOdd }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.65, delay: idx * 0.08 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: DURATION_REVEAL, delay: idx * 0.07, ease: EASE_EDITORIAL }}
               className="group relative bg-[#FFFDF9] p-2 rounded-2xl shadow-sm border border-[#DFD1BE]"
             >
-              <div className="aspect-[3/4] overflow-hidden rounded-xl">
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { clipPath: idx % 2 === 0 ? 'inset(14% 0% 0% 0%)' : 'inset(0% 0% 14% 0%)' }
+                }
+                whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: DURATION_REVEAL, delay: idx * 0.07, ease: EASE_EDITORIAL }}
+                className="aspect-[3/4] overflow-hidden rounded-xl bg-[#EFE4D4]"
+              >
                 <img
                   src={card.src}
                   alt={card.alt}
                   loading="lazy"
-                  className={`w-full h-full object-cover img-vibrant transition-transform duration-700 group-hover:scale-105 ${
-                    idx % 2 === 0 ? 'rotate-180-lr' : 'rotate-180-ud'
-                  }`}
+                  className="w-full h-full object-cover img-vibrant transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-              </div>
+              </motion.div>
               <div className="pt-3 pb-1 px-2 text-center">
                 <span className="text-[11px] uppercase tracking-[0.22em] text-[#1F5F4A] font-semibold">
                   {card.label}
