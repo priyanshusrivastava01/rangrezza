@@ -7,14 +7,14 @@ const CELEBRATION_SPACES = [
     tag: 'Intimate Luxury · 2–8 Guests',
     title: 'Sculpted Dining Pods',
     desc: 'Private, cocooned bamboo-and-travertine pods designed for milestone dinners and quiet celebrations.',
-    image: '/images/bright-hero.jpg',
+    image: '/images/rangrezza-pods-2.jpg',
   },
   {
     id: 'banquet',
     tag: 'Bespoke Gatherings · 400+ Guests',
     title: 'The Royal Banquet',
     desc: 'Grand chandeliered halls with custom multi-cuisine menus and effortless hospitality.',
-    image: '/images/hero-interior.jpg',
+    image: '/images/rangrezza-dining-real.jpg',
   },
   {
     id: 'rooftop',

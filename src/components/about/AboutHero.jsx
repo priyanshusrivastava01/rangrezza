@@ -64,7 +64,7 @@ export default function AboutHero() {
       {/* Crisp HD Hero Background */}
       <div ref={bgRef} className="absolute inset-0 w-full h-full">
         <img
-          src="/images/hero-interior.jpg"
+          src="/images/rangrezza-dining-real.jpg"
           alt="Rangrezza Luxury Dining Interior"
           className="w-full h-full object-cover object-center img-vibrant"
           loading="eager"

@@ -12,7 +12,6 @@ const SPOTLIGHT_DISHES = [
     title: 'Copper Handi',
     highlight: 'Dum Biryani',
     desc: 'Aged basmati layered with saffron-steeped chicken, caramelized shallots & whole spices.',
-    price: '₹495',
     tag: 'Slow-Sealed Copper',
     image: '/images/dish-biryani.jpg',
   },
@@ -22,7 +21,6 @@ const SPOTLIGHT_DISHES = [
     title: 'Tandoori Paneer',
     highlight: 'ke Sholay',
     desc: 'Artisanal cottage cheese stuffed with aged cheddar, kissed by live charcoal & mint.',
-    price: '₹425',
     tag: 'Live Charcoal',
     image: '/images/dish-tandoor.jpg',
   },
@@ -32,7 +30,6 @@ const SPOTLIGHT_DISHES = [
     title: 'Velvet Murgh',
     highlight: 'Makhani',
     desc: 'Char-grilled chicken folded into heirloom tomato & cultured butter reduction.',
-    price: '₹540',
     tag: '24-Hr Simmer',
     image: '/images/dish-butter-chicken.jpg',
   },
@@ -42,7 +39,6 @@ const SPOTLIGHT_DISHES = [
     title: 'Kesari Jalebi',
     highlight: '& Rabri',
     desc: 'Crisp saffron-infused spirals served warm over slow-thickened cardamom rabri.',
-    price: '₹295',
     tag: 'Damascus Rose',
     image: '/images/dish-jalebi.jpg',
   },
@@ -225,7 +221,7 @@ export default function CulinaryPocketShowcase() {
             </div>
           </div>
 
-          {/* Right Minimalist Price & Tag */}
+          {/* Right Minimalist Tag */}
           <div className="lg:col-span-3 flex flex-wrap lg:flex-col items-start lg:items-end justify-between gap-4">
             <div className="lg:text-right">
               <span className="text-[10px] uppercase tracking-[0.25em] text-[#E5A93B] font-bold">

@@ -32,14 +32,14 @@ const MILESTONES = [
     title: 'Rangrezza 3.0',
     location: 'Medical College Road',
     caption: 'Private Dining Pods, Ruhani Rooftop, and Neurons Restrobar under one roof.',
-    image: '/images/bright-hero.jpg',
+    image: '/images/rangrezza-pods-2.jpg',
   },
   {
     year: 'Present',
     title: 'A Living Legacy',
     location: 'Signature Fine Dining',
     caption: 'Celebrating 400+ guest banquets, artisanal menus, and timeless memories.',
-    image: '/images/hero-interior.jpg',
+    image: '/images/rangrezza-dining-real.jpg',
   },
 ];
 

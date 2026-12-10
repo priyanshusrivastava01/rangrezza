@@ -52,13 +52,13 @@ export default function RuhaniRooftopPage() {
           { strong: 'Arbit 30', label: 'Medical College Rd' },
         ]}
         frames={[
-          { src: '/images/bright-rooftop.jpg', label: 'Bougainvillea Terrace', meta: 'Sunlit & Twilight Deck' },
-          { src: '/images/ambience-rooftop.jpg', label: 'Brass Pendant Lanterns', meta: 'Warm Open-Sky Glow' },
+          { src: '/images/rangrezza-lounge-1.jpg', label: 'Warm Evening Lounge', meta: 'Sunlit & Twilight Deck' },
+          { src: '/images/rangrezza-dining-real.jpg', label: 'Backlit Sanctuary', meta: 'Warm Evening Glow' },
           { src: '/images/rangrezza-lounge-2.jpg', label: 'Twilight Charcoal Grill', meta: '05:00 PM – 12:00 AM' },
         ]}
         reelImages={[
-          '/images/bright-rooftop.jpg',
-          '/images/ambience-rooftop.jpg',
+          '/images/rangrezza-lounge-1.jpg',
+          '/images/rangrezza-dining-real.jpg',
           '/images/rangrezza-lounge-2.jpg',
           '/images/experience-cocktail.jpg',
           '/images/rangrezza-platter-real.jpg',

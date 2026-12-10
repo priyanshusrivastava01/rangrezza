@@ -342,7 +342,7 @@ export const EDITORIAL_GALLERY = [
     category: 'Interior',
     span: 'md:col-span-1',
     aspect: 'aspect-[4/3]',
-    image: '/images/ambience-rooftop.jpg',
+    image: '/images/rangrezza-lounge-1.jpg',
     caption: 'Warm evening lantern illumination crafted for unhurried nights out.',
   },
   {

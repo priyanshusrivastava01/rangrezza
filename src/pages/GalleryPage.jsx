@@ -8,10 +8,10 @@ import PageMeta from '../components/PageMeta';
 
 const ROW_ONE = [
   { src: '/images/rangrezza-pods-real.jpg', title: 'Curved Bamboo Pods', tag: 'Rangrezza 3.0' },
-  { src: '/images/ambience-rooftop.jpg', title: 'Ruhani Evening Terrace', tag: 'Open-Air Sky' },
-  { src: '/images/hero-interior.jpg', title: 'Grand Banquet Chandelier', tag: 'Celebration Hall' },
+  { src: '/images/rangrezza-lounge-1.jpg', title: 'Warm Backlit Dining Lounge', tag: 'Rangrezza 3.0' },
+  { src: '/images/rangrezza-banquet-real.jpg', title: 'Rangrezza Banquet Dining Hall', tag: 'Rangrezza 3.0' },
   { src: '/images/rangrezza-dining-real.jpg', title: 'Main Dining Sanctuary', tag: 'Arbit 30' },
-  { src: '/images/bright-hero.jpg', title: 'Sunlit Timber Lounge', tag: 'Medical College Rd' },
+  { src: '/images/rangrezza-pods-2.jpg', title: 'Sunlit Timber Lounge', tag: 'Medical College Rd' },
 ];
 
 const ROW_TWO = [

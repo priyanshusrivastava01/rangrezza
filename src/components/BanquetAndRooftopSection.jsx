@@ -13,7 +13,7 @@ const VENUE_SPACES = [
     badge: 'Weddings & Galas · Custom Seating',
     description:
       'Architectural timber arches, crystal-warm lighting, bespoke celebration menus, and dedicated event hospitality for weddings, engagements, and corporate galas.',
-    image: '/images/hero-interior.jpg',
+    image: '/images/rangrezza-dining-real.jpg',
     secondary: '/images/rangrezza-banquet-real.jpg',
     icon: Users,
     gradient: 'from-[#6D38E8] to-[#9333EA]',
@@ -24,8 +24,8 @@ const VENUE_SPACES = [
     badge: 'Open-Air Terrace · Live Music',
     description:
       'Sunlit bougainvillea arches by day and glowing brass lanterns by night — Gorakhpur’s favorite open-air terrace for live acoustic evenings.',
-    image: '/images/bright-rooftop.jpg',
-    secondary: '/images/ambience-rooftop.jpg',
+    image: '/images/rangrezza-lounge-1.jpg',
+    secondary: '/images/rangrezza-lounge-2.jpg',
     icon: Music2,
     gradient: 'from-[#C95B2B] to-[#F59E0B]',
   },

@@ -16,13 +16,13 @@ const SPACES = [
     num: '02',
     title: 'Intimate Lounge',
     note: 'Plush velvet seating framed by curved bamboo canopies.',
-    image: '/images/bright-hero.jpg',
+    image: '/images/rangrezza-pods-2.jpg',
   },
   {
     num: '03',
     title: 'Ambient Evenings',
     note: 'Soft golden lighting tuned for unhurried conversation.',
-    image: '/images/ambience-rooftop.jpg',
+    image: '/images/rangrezza-lounge-1.jpg',
   },
 ];
 
@@ -84,7 +84,7 @@ export default function AboutHospitality() {
           >
             <div className="relative aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border-2 border-[#E5A93B]/35 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
               <img
-                src="/images/hero-interior.jpg"
+                src="/images/rangrezza-dining-real.jpg"
                 alt="Rangrezza Grand Dining Room"
                 className="hosp-arch-img w-full h-full object-cover"
                 loading="lazy"

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -188,6 +188,7 @@ export function BanquetSpacesOverviewSection() {
 export function BanquetCelebrationsSection({ onPlanEvent }) {
   const [groupFilter, setGroupFilter] = useState('All 13 Occasions');
   const [selectedCode, setSelectedCode] = useState(BANQUET_EVENTS[0].code);
+  const spotlightRef = useRef(null);
 
   const visibleEvents =
     groupFilter === 'All 13 Occasions'
@@ -256,7 +257,10 @@ export function BanquetCelebrationsSection({ onPlanEvent }) {
 
         {/* Split Spotlight + Compact 2-Column Selector */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <div className="lg:col-span-7 rounded-[28px] overflow-hidden border border-[#E5A93B]/35 bg-[#240D13] shadow-2xl flex flex-col justify-between">
+          <div
+            ref={spotlightRef}
+            className="scroll-mt-24 lg:col-span-7 rounded-[28px] overflow-hidden border border-[#E5A93B]/35 bg-[#240D13] shadow-2xl flex flex-col justify-between"
+          >
             <div className="relative aspect-[16/10] overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.img
@@ -341,7 +345,12 @@ export function BanquetCelebrationsSection({ onPlanEvent }) {
                   key={ev.code}
                   type="button"
                   onMouseEnter={() => setSelectedCode(ev.code)}
-                  onClick={() => setSelectedCode(ev.code)}
+                  onClick={() => {
+                    setSelectedCode(ev.code);
+                    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+                      spotlightRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                  }}
                   className={`group text-left p-2.5 rounded-2xl border flex items-center gap-3 transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-[#FFFDF9] border-[#E5A93B] text-[#1E1510] shadow-xl'

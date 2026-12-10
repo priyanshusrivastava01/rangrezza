@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowDown, Download, Search, UtensilsCrossed } from 'lucide-react';
 import usePageAnimations from '../hooks/usePageAnimations';
 import KineticPageHero from '../components/motion/KineticPageHero';
-import SignatureDishesSection from '../components/SignatureDishesSection';
 import ChefSpecialSection from '../components/ChefSpecialSection';
 import CulinaryPocketShowcase from '../components/motion/CulinaryPocketShowcase';
 import CinematicImageSlider from '../components/motion/CinematicImageSlider';
@@ -94,7 +93,6 @@ export default function RestaurantPage() {
         ]}
       />
 
-      <SignatureDishesSection />
       <CinematicImageSlider
         effect="slide-right"
         slides={[
@@ -103,6 +101,8 @@ export default function RestaurantPage() {
           { eyebrow: 'Royal Sweets', title: 'Kesari Jalebi & Saffron Rabri', subtitle: 'Crisp golden spirals over cardamom rabri.', image: '/images/dish-jalebi.jpg' },
         ]}
       />
+
+      <CulinaryPocketShowcase />
 
       {/* Compact Tabbed Full Menu & Celebrations Strip */}
       <section id="menu-categories" className="relative overflow-hidden bg-[#FFF9EE] text-[#231812] py-8 md:py-12 border-t border-[#EFE0C4]">
@@ -199,12 +199,9 @@ export default function RestaurantPage() {
                       {cat.items.map((item) => (
                         <li
                           key={item.name}
-                          className="border-b border-[#F3E5CE] pb-1.5 last:border-0 flex items-baseline justify-between gap-2"
+                          className="border-b border-[#F3E5CE] pb-1.5 last:border-0"
                         >
                           <span>{item.name}</span>
-                          {item.price && (
-                            <span className="font-semibold text-[#1E1510] shrink-0">{item.price}</span>
-                          )}
                         </li>
                       ))}
                     </ul>
@@ -216,7 +213,6 @@ export default function RestaurantPage() {
         </div>
       </section>
 
-      <CulinaryPocketShowcase />
       <ChefSpecialSection onOpenReservation={() => navigate('/contact#reservation', { state: { preselectedSpace: '04 Guests · Table' } })} />
     </div>
   );

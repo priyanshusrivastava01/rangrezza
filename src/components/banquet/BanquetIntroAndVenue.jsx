@@ -22,7 +22,7 @@ const HERO_GALLERY = [
     label: 'Grand Celebration Entrance',
   },
   {
-    src: '/images/hero-interior.jpg',
+    src: '/images/rangrezza-dining-real.jpg',
     label: 'Spacious Indoor Celebration Hall',
   },
 ];
@@ -282,7 +282,7 @@ export function WhatIsBanquetSection() {
           <div className="bg-[#FFFDF9] p-3 rounded-t-[190px] rounded-b-[28px] border border-[#DFD1BE] shadow-2xl max-w-lg mx-auto">
             <div className="relative aspect-[4/4.3] rounded-t-[176px] rounded-b-[20px] overflow-hidden">
               <img
-                src="/images/hero-interior.jpg"
+                src="/images/rangrezza-dining-real.jpg"
                 alt="Rangrezza Luxury Banquet Hall indoor celebration venue"
                 className="w-full h-full object-cover img-vibrant rotate-180-lr"
               />

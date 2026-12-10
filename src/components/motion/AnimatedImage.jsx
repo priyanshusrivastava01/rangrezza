@@ -37,7 +37,7 @@ export default function AnimatedImage({
   reveal = 'curtain',
   delay = 0,
   priority = false,
-  fallbackSrc = '/images/bright-hero.jpg',
+  fallbackSrc = '/images/rangrezza-pods-2.jpg',
 }) {
   const [currentSrc, setCurrentSrc] = useState(src);
   const preset = VARIANTS[reveal] || VARIANTS.curtain;

@@ -61,9 +61,9 @@ export default function ContactPage() {
         ]}
         reelImages={[
           '/images/rangrezza-dining-real.jpg',
-          '/images/bright-hero.jpg',
+          '/images/rangrezza-pods-2.jpg',
           '/images/bright-rooftop.jpg',
-          '/images/hero-interior.jpg',
+          '/images/rangrezza-dining-real.jpg',
           '/images/neurons-burgundy.jpg',
         ]}
         marqueeTags={[
@@ -79,7 +79,7 @@ export default function ContactPage() {
         effect="zoom-fade"
         heightClass="h-[340px] sm:h-[440px]"
         slides={[
-          { eyebrow: 'Arbit 30 · Medical College Rd', title: 'Reserve Your Dining Pod', subtitle: 'Open daily 11:30 AM – 11:30 PM.', image: '/images/hero-interior.jpg' },
+          { eyebrow: 'Arbit 30 · Medical College Rd', title: 'Reserve Your Dining Pod', subtitle: 'Open daily 11:30 AM – 11:30 PM.', image: '/images/rangrezza-dining-real.jpg' },
           { eyebrow: 'Ruhani Rooftop', title: 'Evening Terrace Tables', subtitle: 'Open 5:00 PM – 12:00 AM beneath the stars.', image: '/images/bright-rooftop.jpg' },
         ]}
       />

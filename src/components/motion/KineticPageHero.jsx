@@ -565,8 +565,8 @@ export default function KineticPageHero({
         >
           <AnimatePresence mode="wait">
             <motion.img
-              key={activeFrame.src}
-              src={activeFrame.src}
+              key={activeFrame.bgSrc || activeFrame.src}
+              src={activeFrame.bgSrc || activeFrame.src}
               alt={activeFrame.alt || activeFrame.label}
               initial={{ scale: 1.08, opacity: 0.45 }}
               animate={{ scale: 1, opacity: 0.82 }}

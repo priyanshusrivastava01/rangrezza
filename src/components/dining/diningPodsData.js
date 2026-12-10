@@ -15,7 +15,7 @@ export const DINING_POD_EXPERIENCES = [
       'The curved wooden sides shelter your table naturally so you get extra privacy without feeling closed in.',
     simpleExplanation:
       'Like a cozy wooden corner built just for two — calm, softly lit, and separated from nearby tables.',
-    primaryImage: '/images/hero-interior.jpg',
+    primaryImage: '/images/rangrezza-dining-real.jpg',
     secondaryImage: '/images/rangrezza-pods-real.jpg',
     detailCaption: 'Cozy corner seating with soft warm wall lighting',
     bookingLabel: '02 Guests · Pod',
@@ -57,7 +57,7 @@ export const DINING_POD_EXPERIENCES = [
       'Well-spaced seating keeps your table peaceful and calm for important meals when you do not want to rush.',
     simpleExplanation:
       'Our finest seating spot with tall cream arches, soft golden lighting, and quiet comfort for special days.',
-    primaryImage: '/images/bright-hero.jpg',
+    primaryImage: '/images/rangrezza-pods-2.jpg',
     secondaryImage: '/images/gal-interiors-4.jpg',
     detailCaption: 'Tall cream stone arches meeting curved wooden dining pods',
     bookingLabel: '02 Guests · Pod',
@@ -121,7 +121,7 @@ export const DINING_POD_EXPERIENCES = [
     simpleExplanation:
       'Soft padded sofas set beside proper dining tables so you can sit back comfortably for as long as you want.',
     primaryImage: '/images/rangrezza-reception.jpg',
-    secondaryImage: '/images/banquet-seating.jpg',
+    secondaryImage: '/images/rangrezza-banquet-real.jpg',
     detailCaption: 'Soft padded sofas made for relaxing without rushing',
     bookingLabel: '04 Guests · Table',
   },
@@ -141,8 +141,8 @@ export const DINING_POD_EXPERIENCES = [
       'The solid wall behind the padded bench gives steady back support and clean, comfortable spacing.',
     simpleExplanation:
       'A long, soft padded bench fixed neatly along a glowing wall — super supportive, tidy, and easy for every age.',
-    primaryImage: '/images/banquet-seating.jpg',
-    secondaryImage: '/images/hero-interior.jpg',
+    primaryImage: '/images/rangrezza-banquet-real.jpg',
+    secondaryImage: '/images/rangrezza-dining-real.jpg',
     tertiaryImage: '/images/rangrezza-dining-real.jpg',
     detailCaption: 'Soft wall benches set underneath softly glowing stone arches',
     bookingLabel: '04 Guests · Table',

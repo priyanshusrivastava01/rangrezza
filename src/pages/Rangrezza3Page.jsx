@@ -12,14 +12,14 @@ import { BRAND_INFO } from '../data/restaurantData';
 const POD_HERO_FRAMES = [
   {
     code: '01',
-    src: '/images/bright-hero.jpg',
+    src: '/images/rangrezza-pods-2.jpg',
     label: 'Sunlit Bamboo Hall',
-    meta: '4–8 Guests · Stone Arches',
-    alt: 'Warm travertine arches and sculptural timber pods at Rangrezza 3.0',
+    meta: '4–8 Guests · Curved Timber Pods',
+    alt: 'Curved timber lattice and dining pods at Rangrezza 3.0',
   },
   {
     code: '02',
-    src: '/images/hero-interior.jpg',
+    src: '/images/rangrezza-lounge-1.jpg',
     label: 'Private Couple Alcoves',
     meta: '2 Guests · Corner Booths',
     alt: 'Intimate wooden dining alcove for private lunches and dinners',
@@ -76,7 +76,7 @@ export default function Rangrezza3Page() {
       <section
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="relative min-h-screen w-full overflow-hidden bg-[#FFF6E8] pt-28 sm:pt-32 pb-0 flex flex-col justify-end"
+        className="relative min-h-screen w-full overflow-hidden bg-[#FFF6E8] pt-24 sm:pt-28 pb-0 flex flex-col justify-between"
       >
         {/* Full-Bleed Tack-Sharp 1920px HD Background (Vibrant & Bright) */}
         <div className="absolute inset-0">
@@ -96,8 +96,8 @@ export default function Rangrezza3Page() {
           </AnimatePresence>
         </div>
 
-        {/* Bottom Floating Frosted-Ivory Card + 3-Space Thumbnail Rail */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 md:px-14 pb-8 sm:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+        {/* Vertically Centered Frosted-Ivory Card + 3-Space Thumbnail Rail */}
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 md:px-14 my-auto py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           {/* Left: Luminous Frosted-Ivory Editorial Card */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}

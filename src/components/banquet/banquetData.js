@@ -23,7 +23,7 @@ export const VENUE_SPACES = [
     tagline: 'Plush Sofas & Arranged Table Rows',
     description:
       'Arranged clusters of cushioned banquet seating and clothed tables ensuring elders, friends, and families sit comfortably throughout the event.',
-    image: '/images/banquet-seating.jpg',
+    image: '/images/rangrezza-banquet-real.jpg',
     detail: 'Balanced spacing for comfortable movement and socializing',
   },
   {
@@ -215,7 +215,7 @@ export const BOOKING_STEPS = [
     title: 'Discuss Your Arrangements',
     summary:
       'Walk through preferred dates, estimated guest count, and hall setup details with our coordinator.',
-    image: '/images/banquet-seating.jpg',
+    image: '/images/rangrezza-banquet-real.jpg',
   },
   {
     step: 'STEP 04',
@@ -256,7 +256,7 @@ export const DECOR_HIGHLIGHTS = [
     id: 'seating',
     title: 'Elegant Seating Arrangements',
     caption: 'Orderly sofa clusters and dressed dining tables tuned for easy socializing.',
-    image: '/images/banquet-seating.jpg',
+    image: '/images/rangrezza-banquet-real.jpg',
   },
   {
     id: 'lighting',
@@ -283,7 +283,7 @@ export const WHY_CHOOSE_BANQUET = [
     code: '02',
     title: 'Flexible Guest Capacity',
     desc: 'Spacious indoor celebration hall adaptable for intimate family gatherings and grand receptions depending on event seating style.',
-    image: '/images/banquet-seating.jpg',
+    image: '/images/rangrezza-banquet-real.jpg',
   },
   {
     code: '03',
@@ -341,7 +341,7 @@ export const BANQUET_GALLERY_ITEMS = [
     category: 'Seating Arrangements',
     title: 'Guest Lounge & Banquet Rows',
     caption: 'Plush group seating prepared comfortably ahead of guest arrival.',
-    image: '/images/banquet-seating.jpg',
+    image: '/images/rangrezza-banquet-real.jpg',
     span: 'md:col-span-2 md:row-span-1',
   },
   {
@@ -379,9 +379,9 @@ export const BANQUET_GALLERY_ITEMS = [
 ];
 
 export const HALL_MOTION_REEL = [
-  { step: '01 · Grand Hall Canvas', src: '/images/hero-interior.jpg' },
+  { step: '01 · Grand Hall Canvas', src: '/images/rangrezza-dining-real.jpg' },
   { step: '02 · Chandelier Canopy', src: '/images/banquet-ceiling.jpg' },
   { step: '03 · Floral Stage Setup', src: '/images/banquet-stage.jpg' },
-  { step: '04 · Guest Seating Layout', src: '/images/banquet-seating.jpg' },
+  { step: '04 · Guest Seating Layout', src: '/images/rangrezza-banquet-real.jpg' },
   { step: '05 · Illuminated Entrance', src: '/images/banquet-entrance.jpg' },
 ];

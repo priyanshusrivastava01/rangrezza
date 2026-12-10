@@ -55,30 +55,50 @@ export const NEURONS_INFO = {
 
 export const SIGNATURE_DISHES = [
   {
-    id: 'rangrezza-biryani',
-    name: 'Rangrezza Special Dum Biryani',
-    category: 'Biryani',
-    price: '₹495',
-    tag: 'Copper Handi',
-    description:
-      'Aged long-grain basmati layered with saffron-steeped succulent chicken, caramelized shallots, and aromatic whole spices, slow-sealed in a hammered copper handi.',
-    image: '/images/dish-biryani.jpg',
-  },
-  {
     id: 'tandoori-sholay',
     name: 'Tandoori Paneer ke Sholay',
     category: 'Tandoor',
-    price: '₹425',
+    dietary: 'Veg',
     tag: 'Charcoal Smoke',
     description:
       'Artisanal cottage cheese stuffed with aged cheddar and fresh herbs, kissed by live charcoal and served alongside vibrant emerald mint emulsion.',
     image: '/images/dish-tandoor.jpg',
   },
   {
+    id: 'soya-chaap-silbatta',
+    name: 'Soya Chaap Silbatta (Rangrezza Spl.)',
+    category: 'Mains',
+    dietary: 'Veg',
+    tag: 'House Veg Special',
+    description:
+      'Hand-ground silbatta spices slow-simmered with char-kissed soya chaap in a rich heirloom gravy, paired with blistered tandoori rotis.',
+    image: '/images/rangrezza-indian-main.jpg',
+  },
+  {
+    id: 'paneer-lababdar-dal',
+    name: 'Paneer Lababdar & Dal Makhani',
+    category: 'Mains',
+    dietary: 'Veg',
+    tag: 'Classic Veg Feast',
+    description:
+      'Silky tomato-cashew Paneer Lababdar paired with slow-simmered black-lentil Dal Makhani and crisp butter naan.',
+    image: '/images/rangrezza-platter-real.jpg',
+  },
+  {
+    id: 'rangrezza-biryani',
+    name: 'Rangrezza Special Dum Biryani',
+    category: 'Biryani',
+    dietary: 'Non-Veg',
+    tag: 'Copper Handi',
+    description:
+      'Aged long-grain basmati layered with saffron-steeped succulent chicken, caramelized shallots, and aromatic whole spices, slow-sealed in a hammered copper handi (Veg & Soya Chaap Biryani also available).',
+    image: '/images/dish-biryani.jpg',
+  },
+  {
     id: 'artisanal-makhani',
     name: 'Velvet Murgh Makhani',
     category: 'Mains',
-    price: '₹540',
+    dietary: 'Non-Veg',
     tag: 'House Classic',
     description:
       'Char-grilled tandoori chicken folded into a velvety heirloom tomato and cultured butter reduction, finished with toasted kasuri methi and blistered garlic naan.',
@@ -88,42 +108,41 @@ export const SIGNATURE_DISHES = [
     id: 'kesari-jalebi',
     name: 'Kesari Jalebi & Saffron Rabri',
     category: 'Desserts',
-    price: '₹295',
+    dietary: 'Veg',
     tag: 'Royal Sweet',
     description:
       'Crisp, golden saffron-infused spirals served warm over slow-thickened cardamom rabri, crushed pistachios, and fragrant Damascus rose petals.',
     image: '/images/dish-jalebi.jpg',
   },
   {
-    id: 'rara-murgh',
-    name: 'Chef Rara Murgh',
-    category: 'Mains',
-    price: '₹620',
-    tag: '24-Hr Braise',
-    description:
-      'Slow-braised bone-in chicken simmered in a rich spiced reduction with saffron oil droplets and paired with blistered nigella-seed kulcha.',
-    image: '/images/chef-special.jpg',
-  },
-  {
     id: 'botanical-elixirs',
     name: 'Smoked Saffron & Botanical Elixirs',
     category: 'Elixirs',
-    price: '₹265',
+    dietary: 'Veg',
     tag: 'Craft Mocktails',
     description:
       'Signature crystal-coupe elixirs infused with Kashmiri saffron, dehydrated blood orange, rosemary, and sparkling citrus botanicals.',
     image: '/images/experience-cocktail.jpg',
-    // Optional owner-verified fields: dietary: 'Veg', allergens: []
+  },
+  {
+    id: 'hara-bhara-dahi-kebab',
+    name: 'Hara Bhara & Dahi ke Kebab',
+    category: 'Tandoor',
+    dietary: 'Veg',
+    tag: 'Charcoal Kebabs',
+    description:
+      'Crisp spinach-and-herb patties alongside melt-in-mouth spiced hung-curd kebabs, served warm with fresh mint chutney.',
+    image: '/images/rangrezza-kebab-real.jpg',
   },
 ];
 
 export const MARQUEE_DISHES = [
-  { id: 'm-pizza', name: 'Tandoori Paneer Pizza', price: '₹395', image: '/images/rangrezza-pizza-real.jpg' },
-  { id: 'm-rolls', name: 'Artisanal Kathi Rolls', price: '₹245', image: '/images/rangrezza-rolls-real.jpg' },
-  { id: 'm-soups', name: 'Peking & Thukpa Soups', price: '₹215', image: '/images/rangrezza-soups-real.jpg' },
-  { id: 'm-tandoor', name: 'Charcoal Tandoor Kebabs', price: '₹410', image: '/images/rangrezza-tandoor-real.jpg' },
-  { id: 'm-kebab', name: 'Chicken Khurchan Masala', price: '₹485', image: '/images/rangrezza-kebab-real.jpg' },
-  { id: 'm-crispy', name: 'Crispy Honey Chilly', price: '₹290', image: '/images/rangrezza-crispy-real.jpg' },
+  { id: 'm-pizza', name: 'Tandoori Paneer Pizza', image: '/images/rangrezza-pizza-real.jpg' },
+  { id: 'm-rolls', name: 'Artisanal Kathi Rolls', image: '/images/rangrezza-rolls-real.jpg' },
+  { id: 'm-soups', name: 'Peking & Thukpa Soups', image: '/images/rangrezza-soups-real.jpg' },
+  { id: 'm-tandoor', name: 'Charcoal Tandoor Kebabs', image: '/images/rangrezza-tandoor-real.jpg' },
+  { id: 'm-kebab', name: 'Chicken Khurchan Masala', image: '/images/rangrezza-kebab-real.jpg' },
+  { id: 'm-crispy', name: 'Crispy Honey Chilly', image: '/images/rangrezza-crispy-real.jpg' },
 ];
 
 export const MENU_PDF_URL =
@@ -283,7 +302,7 @@ export const EXPERIENCES = [
     tag: 'Sculptural Timber Architecture',
     description:
       'Step inside sculptural curved timber pods framed by backlit travertine niches and warm ambient lighting — designed for unhurried conversations and celebratory dinners.',
-    image: '/images/bright-hero.jpg',
+    image: '/images/rangrezza-pods-2.jpg',
     secondaryImage: '/images/rangrezza-dining-real.jpg',
   },
   {
@@ -293,8 +312,8 @@ export const EXPERIENCES = [
     tag: 'Open-Air & Twilight',
     description:
       'Beneath Gorakhpur’s evening sky, brass pendant lanterns and lush botanicals frame candlelit linen tables for unforgettable al fresco gatherings.',
-    image: '/images/ambience-rooftop.jpg',
-    secondaryImage: '/images/rangrezza-lounge-1.jpg',
+    image: '/images/rangrezza-lounge-1.jpg',
+    secondaryImage: '/images/rangrezza-lounge-2.jpg',
   },
   {
     id: 'banquet-hall',
@@ -303,7 +322,7 @@ export const EXPERIENCES = [
     tag: 'Weddings & Galas · Custom Seating',
     description:
       'From intimate engagements and milestone anniversaries to grand gala receptions, our banquet spaces pair architectural grandeur with warm hospitality.',
-    image: '/images/hero-interior.jpg',
+    image: '/images/rangrezza-dining-real.jpg',
     secondaryImage: '/images/rangrezza-reception.jpg',
   },
   {
@@ -314,18 +333,17 @@ export const EXPERIENCES = [
     description:
       'Hand-sculpted travertine walls and custom warm-lit art installations set the tone for memorable family dinners at 2nd Floor, Arbit 30.',
     image: '/images/rangrezza-dining-real.jpg',
-    secondaryImage: '/images/bright-rooftop.jpg',
+    secondaryImage: '/images/rangrezza-lounge-1.jpg',
   },
 ];
 
 export const CHEF_SPECIAL = {
-  badge: "Chef's Tasting Table · Limited Nightly",
-  title: 'Rara Murgh & Royal Indian Thali',
+  badge: "Chef's Tasting Table · Veg & Non-Veg",
+  title: 'Soya Chaap Silbatta & Royal Indian Mains',
   chefName: 'Chef Devendra Pratap',
   chefRole: 'Executive Culinary Director, Rangrezza 3.0',
   description:
-    'Slow-braised over twenty-four hours in copper lagans, our signature Rara Murgh unites tender bone-in chicken with hand-minced spiced reduction, heirloom curries, and blistered tandoori breads.',
-  price: '₹890',
+    'From our signature vegetarian Soya Chaap Silbatta and Paneer Lababdar to slow-braised Rara Murgh in copper lagans, every feast is paired with heirloom curries and blistered tandoori breads.',
   image: '/images/rangrezza-indian-main.jpg',
   highlights: [
     { label: 'Pampore Saffron', detail: 'First-harvest crimson threads', img: '/images/rangrezza-sizzler-real.jpg' },
